@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
 import { navLinks, profile } from "@/lib/data";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState("home");
@@ -48,12 +49,9 @@ export function Navbar() {
       <div className="section-inner flex h-16 items-center justify-between px-4 sm:px-8 lg:px-10">
         <div>
           <Link
-            href="#home"
+            href="/"
             className="font-display text-lg font-bold tracking-tight text-ink dark:text-ink-dark"
-            onClick={(event) => {
-              event.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+
           >
             Jaseem
             <span className="text-accent dark:text-accent-dark">.codes</span>
@@ -62,11 +60,11 @@ export function Navbar() {
 
         <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
           {navLinks.map((link) => {
-            const isActive = activeLink === link.href.replace("#", "");
+            const isActive = link.href === "/work" ? pathname === "/work" : pathname === "/" && activeLink === link.href.replace("#", "");
             return (
               <a
                 key={link.href}
-                href={link.href}
+                href={link.href.startsWith("#") && pathname !== "/" ? `/${link.href}` : link.href}
                 aria-current={isActive ? "location" : undefined}
                 className={`relative isolate px-1 py-2 transition-colors ${
                   isActive
@@ -85,12 +83,11 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
           <a
             href={profile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-700 px-4 py-2 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5"
           >
            Resume
           </a>
@@ -117,9 +114,9 @@ export function Navbar() {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={link.href.startsWith("#") && pathname !== "/" ? `/${link.href}` : link.href}
                 aria-current={
-                  activeLink === link.href.slice(1) ? "location" : undefined
+                  (link.href === "/work" ? pathname === "/work" : pathname === "/" && activeLink === link.href.slice(1)) ? "location" : undefined
                 }
                 onClick={() => setOpen(false)}
                 className="min-h-11 rounded-lg px-3 py-3 text-sm font-medium text-muted-dark transition-colors hover:bg-surface2-dark hover:text-ink-dark"
@@ -129,13 +126,12 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <ThemeToggle />
-            <a
+          <div className="mt-4 flex items-center justify-end gap-3">
+              <a
               href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-700 px-4 py-2 text-sm font-semibold text-white"
+              className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950"
             >
              Resume
             </a>

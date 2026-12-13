@@ -22,15 +22,15 @@ export function Contact() {
         </Reveal>
         <Reveal delay={0.1} className="mt-4">
           <p className="max-w-2xl text-base leading-relaxed text-muted-dark sm:text-lg">
-            I&apos;m open to Full Stack Software Engineer, Full Stack Developer,
-            Product Engineer, and React/Next.js/Python roles in India or Remote. If you&apos;re building a product and need someone
-            who can contribute across frontend and backend, let&apos;s connect.
+            I&apos;m open to full stack and product engineering roles in India or
+            remote. If you&apos;re building a product and need someone who can
+            contribute across the stack, I&apos;d love to hear from you.
           </p>
         </Reveal>
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-700 px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5"
           >
             <Mail size={16} aria-hidden="true" />
             Email me

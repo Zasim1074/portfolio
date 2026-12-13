@@ -72,7 +72,7 @@ export function ScrollProgress() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-  return <motion.div aria-hidden="true" className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-blue-600 to-cyan-700" style={{ scaleX: reduce ? 1 : scaleX }} />;
+  return <motion.div aria-hidden="true" className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-stone-400 to-white" style={{ scaleX: reduce ? 1 : scaleX }} />;
 }
 
 function HoverSpotlight({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -115,7 +115,7 @@ export function TimelineLine({ children, className = "" }: { children: ReactNode
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 65%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 26 });
-  return <div ref={ref} className={`relative ${className}`}><div aria-hidden="true" className="absolute bottom-2 left-[9px] top-2 w-px bg-white/10"><motion.div className="h-full origin-top bg-gradient-to-b from-blue-500 to-cyan" style={{ scaleY: reduce ? 1 : scaleY }} /></div>{children}</div>;
+  return <div ref={ref} className={`relative ${className}`}><div aria-hidden="true" className="absolute bottom-2 left-[9px] top-2 w-px bg-white/10"><motion.div className="h-full origin-top bg-gradient-to-b from-stone-400 to-cyan" style={{ scaleY: reduce ? 1 : scaleY }} /></div>{children}</div>;
 }
 
 const pipeline = ["Approved audit reports", "Weekly scheduled job", "Batch sent to Claude API", "Stored in database", "Shown in client portal"];
@@ -140,7 +140,7 @@ export function CopyEmailButton({ email }: { email: string }) {
     try { await navigator.clipboard.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }
     catch { window.location.href = `mailto:${email}`; }
   };
-  return <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-700 px-5 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5"><motion.span animate={{ rotate: reduce ? 0 : copied ? 0 : -35, scale: copied ? 1 : 0.92 }} transition={{ duration: reduce ? 0 : 0.25 }} aria-hidden="true">{copied ? <Check size={17} /> : <Copy size={17} />}</motion.span>{copied ? "Copied" : email}<span className="sr-only" aria-live="polite">{copied ? "Email copied to clipboard" : ""}</span></button>;
+  return <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-stone-400 to-white px-5 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5"><motion.span animate={{ rotate: reduce ? 0 : copied ? 0 : -35, scale: copied ? 1 : 0.92 }} transition={{ duration: reduce ? 0 : 0.25 }} aria-hidden="true">{copied ? <Check size={17} /> : <Copy size={17} />}</motion.span>{copied ? "Copied" : email}<span className="sr-only" aria-live="polite">{copied ? "Email copied to clipboard" : ""}</span></button>;
 }
 
 export function PointerSpotlight() {

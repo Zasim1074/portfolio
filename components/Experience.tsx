@@ -57,14 +57,14 @@ export function Experience() {
                 {job.points.map((point) => (
                   <StaggerItem
                     as="li"
-                    key={point}
+                    key={point.title}
                     className="flex gap-3 text-sm leading-relaxed text-muted-dark sm:text-base"
                   >
                     <span
                       aria-hidden="true"
                       className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"
                     />
-                    <span>{point}</span>
+                    <span><strong className="block text-ink-dark">{point.title}</strong><span className="mt-1 block">{point.detail}</span></span>
                   </StaggerItem>
                 ))}
               </Stagger>

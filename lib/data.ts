@@ -20,15 +20,14 @@ export const profile = {
   linkedin: "linkedin.com/in/jaseem-quraishi",
   linkedinUrl: "https://www.linkedin.com/in/jaseem-quraishi",
   portfolioUrl: "https://jaseem-codes.vercel.app/",
-  profileImageUrl: "/jaseem.png",
+  profileImageUrl: "/jaseem-3d-portrait.png",
   resumeUrl: "https://github.com/Zasim1074/Zasim1074/raw/refs/heads/main/Jaseem_Quraishi_Full_Stack_Engineer.pdf",
 };
 
 export const about = {
   paragraphs: [
-    "I'm a Full Stack Software Engineer with 1+ year of professional experience as a Frontend Developer at FloorWalk Consultants Pvt. Ltd. I develop production React, Next.js, and TypeScript applications and contribute practical backend work with Python and FastAPI.",
-    "My work includes an internal real-estate CRM, operational portals, reusable API handling, real-time dashboard updates, and backend APIs for scheduled AI-powered audit report analysis.",
-    "I also build full-stack projects with React, FastAPI, and PostgreSQL, including TrackHire, a job application platform with JWT authentication, database migrations, and automated tests. I'm interested in Full Stack Software Engineer and Product Engineer roles.",
+    "I'm a full stack software engineer with over a year of professional experience as a Frontend Developer at FloorWalk Consultants. I work on production business applications, from user interfaces and real-time dashboards to backend APIs.",
+    "I enjoy turning operational problems into useful software. Outside my day-to-day work, I build projects that explore full-stack development, testing, and AI reliability.",
   ],
 };
 
@@ -65,13 +64,9 @@ export const featuredStack = [ "React", "Next.js", "TypeScript", "Python", "Fast
 export const experience = [{
   role: "Frontend Developer", company: "FloorWalk Consultants Pvt. Ltd.", period: "August 2025 – Present", location: "Indore, India",
   points: [
-    "Developed and maintained production React, Next.js, and TypeScript applications, contributing to a real-estate CRM used daily by approximately 10–15 internal users across manager, broker, staff, and sales workflows.",
-    "Contributed to client, auditor, manager, and other operational portals, including multilingual interfaces supporting 8+ languages.",
-    "Implemented backend APIs for a production AI-powered audit report analysis feature using the Claude API. A scheduled weekly batch workflow processes approved reports, stores structured insights, and makes them available in the client portal.",
-    "Contributed to approximately 25% lower server costs by batching LLM requests rather than sending individual calls per submission.",
-    "Reduced production build size by approximately 81% (70 MB to 13 MB) through dependency cleanup, asset optimization, and lazy loading. Manually observed page-load times improved from approximately 6–8 seconds to 3–4 seconds.",
-    "Implemented WebSocket-driven updates for dashboards, analytics, report updates, and notification counts.",
-    "Developed reusable API handling with caching, retries, centralized error handling, and custom hooks.",
+    { title: "Real-estate CRM and operational portals", detail: "Contributed to a production CRM supporting manager, broker, staff, and sales workflows for approximately 10–15 internal users daily. Built multilingual portal interfaces supporting 8+ languages and WebSocket-driven updates for dashboards and notifications." },
+    { title: "AI-assisted audit reporting", detail: "Implemented backend APIs for a weekly workflow that batches approved reports through the Claude API, stores structured insights, and makes them available in the client portal. Request batching contributed to approximately 25% lower server costs." },
+    { title: "Performance and application reliability", detail: "Reduced production build size from approximately 70 MB to 13 MB through dependency cleanup, asset optimization, and lazy loading. In manual testing, page loads improved from roughly 6–8 seconds to 3–4 seconds. Built reusable API handling with caching, retries, and centralized errors." },
   ],
 }];
 
@@ -85,12 +80,14 @@ export const engineeringHighlights = [
 
 export const projects = [
   { title: "TrackHire", type: "Full stack project", icon: "briefcase", featured: true,
-    summary: "A full-stack job application tracking platform for managing applications, companies, interviews, resumes, and activity.",
+    summary: "A hiring platform that helps candidates find and track applications while recruiters manage jobs, applicants, and interviews.",
+    image: "/projects/trackhire-jobs.png",
     stack: ["React", "FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "Alembic", "Pydantic", "JWT", "Pytest", "React Testing Library"],
-    highlights: ["REST API architecture built with FastAPI and Pydantic.", "PostgreSQL persistence with SQLAlchemy and Alembic migrations.", "JWT authentication, plus search, filtering, and pagination.", "Automated backend and frontend tests with Pytest and React Testing Library."],
+    highlights: ["Separate candidate and recruiter workflows, with role-based access and JWT authentication.", "FastAPI and PostgreSQL backend with database migrations and private resume access.", "Automated frontend and backend tests cover application workflows."],
     liveUrl: "https://track-hire-jq.vercel.app/", repoUrl: "https://github.com/Zasim1074/track-hire" },
   { title: "LLM Reliability Lab", type: "Engineering evaluation MVP", icon: "sparkles", featured: true,
-    summary: "A local-first engineering workspace for experimenting with semantic caching, LLM evaluation, bias signals, and RAG prompt-injection testing.",
+    summary: "A local-first workspace for investigating LLM reliability, from cache behavior and evaluation to bias signals and prompt-injection tests.",
+    image: "",
     stack: ["Python", "FastAPI", "Next.js", "TypeScript", "SQLite", "PostgreSQL", "SQLAlchemy", "Alembic", "Pytest", "Vitest"],
     highlights: [
       "Benchmarks cache behavior with TTL and invalidation controls.",
@@ -100,7 +97,8 @@ export const projects = [
     ],
     liveUrl: "", repoUrl: "https://github.com/Zasim1074/llm-reliability-lab" },
   { title: "Hotel Sanwariya", type: "Freelance client project", icon: "sparkles", featured: false,
-    summary: "A freelance hotel website featuring responsive room information and WhatsApp-based booking inquiries.",
+    summary: "A freelance hotel website that helps guests explore rooms and send booking inquiries through WhatsApp.",
+    image: "",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     highlights: ["Responsive Next.js interface with mobile-friendly layouts.", "Room information and booking inquiries through WhatsApp.", "Production deployment at sanwariyahotel.com."],
     liveUrl: "https://sanwariyahotel.com/", repoUrl: "https://github.com/Zasim1074/hotel_sanwariya" },
@@ -144,6 +142,7 @@ export const navLinks = [
   { label: "Experience", href: "#experience" },
   // { label: "Capabilities", href: "#capabilities" },
   { label: "Projects", href: "#projects" },
+  { label: "Work", href: "/work" },
   { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },

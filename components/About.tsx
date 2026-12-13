@@ -1,4 +1,5 @@
-import { engineeringHighlights, about } from "@/lib/data";
+import Image from "next/image";
+import { engineeringHighlights, about, profile } from "@/lib/data";
 import {
   Reveal,
   SpotlightCard,
@@ -18,19 +19,19 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="section relative">
       <div className="section-inner">
-        <Reveal>
-          <h2 id="about-title" className="mono-label text-cyan">
-            About
-          </h2>
-        </Reveal>
-        <Reveal
-          delay={0.05}
-          className="mt-5 max-w-4xl space-y-4 text-base leading-relaxed text-muted-dark"
-        >
-          {about.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </Reveal>
+        <div className="reel-about-grid">
+          <Reveal className="reel-about-portrait">
+            <Image src={profile.profileImageUrl} alt="Jaseem Quraishi" width={360} height={360} />
+            <div><span className="reel-status-dot" /> OPEN TO OPPORTUNITIES <span>INDIA / REMOTE</span></div>
+          </Reveal>
+          <div>
+            <Reveal><h2 id="about-title" className="reel-section-label">{"// SYSTEM PROFILE"}</h2></Reveal>
+            <Reveal delay={0.05}><p className="reel-about-title">Hello, I&apos;m<br />Jaseem Quraishi.</p></Reveal>
+            <Reveal delay={0.1} className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted-dark">
+              {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </Reveal>
+          </div>
+        </div>
         <Stagger
           className="mt-9 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
           delay={0.08}

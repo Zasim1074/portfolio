@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { Briefcase, ExternalLink, Github, Sparkles } from "lucide-react";
 import { projects } from "@/lib/data";
 import {
@@ -27,6 +29,11 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
           </span>
         </div>
       </div>
+      {project.image ? (
+        <div className="relative mt-5 h-48 overflow-hidden rounded-xl border border-white/10 sm:h-56">
+          <Image src={project.image} alt="TrackHire job search page with listings and filters" fill className="object-cover object-top" sizes="(min-width: 1024px) 50vw, 100vw" />
+        </div>
+      ) : null}
       <h3 className="mt-5 font-display text-2xl font-semibold text-ink-dark">
         {project.title}
       </h3>
@@ -104,6 +111,7 @@ export function Projects() {
             <ProjectCard key={project.title} project={project} />
           ))}
         </div>
+        <Reveal className="mt-8"><Link href="/work" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-white/60">Explore all selected work <ExternalLink size={15} aria-hidden="true" /></Link></Reveal>
       </div>
     </section>
   );
