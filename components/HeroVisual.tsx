@@ -23,10 +23,10 @@ export function HeroVisual() {
       const group = new THREE.Group();
       scene.add(group);
       const geometry = new THREE.IcosahedronGeometry(2.1, 2);
-      const material = new THREE.MeshBasicMaterial({ color: 0x61d9e8, wireframe: true, transparent: true, opacity: 0.2 });
+      const material = new THREE.MeshBasicMaterial({ color: 0xe8e8e8, wireframe: true, transparent: true, opacity: 0.2 });
       group.add(new THREE.Mesh(geometry, material));
       const ringGeometry = new THREE.TorusGeometry(2.55, 0.008, 8, 160);
-      const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x8df5dd, transparent: true, opacity: 0.7 });
+      const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 });
       const ring = new THREE.Mesh(ringGeometry, ringMaterial);
       ring.rotation.x = 1.1;
       group.add(ring);
@@ -43,6 +43,7 @@ export function HeroVisual() {
       let frame = 0;
       const render = () => {
         group.rotation.y += 0.0015;
+        group.rotation.x += ((window.scrollY / Math.max(window.innerHeight, 1)) * 0.25 - group.rotation.x) * 0.03;
         group.rotation.z += 0.0007;
         renderer.render(scene, camera);
         frame = requestAnimationFrame(render);

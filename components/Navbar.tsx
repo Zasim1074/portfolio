@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { navLinks, profile } from "@/lib/data";
+import { navLinks } from "@/lib/data";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -53,13 +53,13 @@ export function Navbar() {
             className="font-display text-lg font-bold tracking-tight text-ink dark:text-ink-dark"
 
           >
-            Jaseem
-            <span className="text-accent dark:text-accent-dark">.codes</span>
+            jaseem
+            <span className="text-accent dark:text-accent-dark">-codes</span>
           </Link>
         </div>
 
         <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
-          {navLinks.map((link) => {
+          {navLinks.filter((link) => link.href !== "#contact").map((link) => {
             const isActive = link.href === "/work" ? pathname === "/work" : pathname === "/" && activeLink === link.href.replace("#", "");
             return (
               <a
@@ -82,16 +82,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5"
-          >
-           Resume
-          </a>
-        </div>
+        <a href={pathname === "/" ? "#contact" : "/#contact"} className="hidden min-h-11 items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 lg:inline-flex">Contact</a>
 
         <button
           type="button"
@@ -126,16 +117,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="mt-4 flex items-center justify-end gap-3">
-              <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950"
-            >
-             Resume
-            </a>
-          </div>
+
         </div>
       ) : null}
     </header>

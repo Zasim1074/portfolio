@@ -1,27 +1,17 @@
 import Image from "next/image";
-import { engineeringHighlights, about, profile } from "@/lib/data";
-import {
-  Reveal,
-  SpotlightCard,
-  Stagger,
-  StaggerItem,
-} from "@/components/motion";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Linkedin } from "lucide-react";
+import { about, profile } from "@/lib/data";
+import { Reveal } from "@/components/motion";
 
-function ImpactValue({ value }: { value: string }) {
-  return (
-    <span className="font-display text-4xl font-bold tracking-tight accent-text">
-      {value}
-    </span>
-  );
-}
-
-export function About() {
+export function About({ showMoreLink = true }: { showMoreLink?: boolean }) {
   return (
     <section id="about" aria-labelledby="about-title" className="section relative">
       <div className="section-inner">
         <div className="reel-about-grid">
           <Reveal className="reel-about-portrait">
-            <Image src={profile.profileImageUrl} alt="Jaseem Quraishi" width={360} height={360} />
+            <div className="reel-about-image"><Image src={profile.profileImageUrl} alt="Jaseem Quraishi" width={360} height={360} /></div>
             <div><span className="reel-status-dot" /> OPEN TO OPPORTUNITIES <span>INDIA / REMOTE</span></div>
           </Reveal>
           <div>
@@ -30,24 +20,10 @@ export function About() {
             <Reveal delay={0.1} className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted-dark">
               {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </Reveal>
+            <Reveal delay={0.15} className="mt-6 flex flex-wrap items-center gap-5"><a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-cyan/50 hover:text-cyan"><Linkedin size={16} aria-hidden="true" /> LinkedIn</a>{showMoreLink && <Link href="/about" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink-dark underline underline-offset-4">More about me <ArrowUpRight size={15} aria-hidden="true" /></Link>}</Reveal>
           </div>
         </div>
-        <Stagger
-          className="mt-9 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-          delay={0.08}
-        >
-          {engineeringHighlights.map((item) => (
-            <StaggerItem key={item.label}>
-              <SpotlightCard className="card h-full border-white/10 bg-surface-dark/80 shadow-none">
-                <ImpactValue value={item.value} />
-                <p className="mt-3 text-sm font-medium text-ink-dark">
-                  {item.label}
-                </p>
-                <p className="mono-label mt-2 text-muted-dark">{item.detail}</p>
-              </SpotlightCard>
-            </StaggerItem>
-          ))}
-        </Stagger>
+
       </div>
     </section>
   );

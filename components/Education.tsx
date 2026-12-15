@@ -26,10 +26,10 @@ export function Education() {
                     {edu.degree}
                   </h3>
                   <p className="mt-1 text-sm font-medium text-cyan">
-                    {edu.school} · {edu.location}
+                    {edu.school}
                   </p>
                 </div>
-                <span className="mono-label text-muted-dark">{edu.period}</span>
+                <div className="flex flex-col gap-1 text-muted-dark sm:items-end"><span className="mono-label">{edu.period}</span><span className="text-sm">{edu.location}</span></div>
               </div>
             </Reveal>
           ))}

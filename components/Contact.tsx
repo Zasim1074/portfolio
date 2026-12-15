@@ -1,5 +1,4 @@
-import { Github, Linkedin, Mail } from "lucide-react";
-import { profile } from "@/lib/data";
+import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/motion";
 
 export function Contact() {
@@ -27,33 +26,8 @@ export function Contact() {
             contribute across the stack, I&apos;d love to hear from you.
           </p>
         </Reveal>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5"
-          >
-            <Mail size={16} aria-hidden="true" />
-            Email me
-          </a>
-          <a
-            href={profile.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-cyan/50 hover:text-cyan"
-          >
-            <Github size={16} aria-hidden="true" />
-            GitHub
-          </a>
-          <a
-            href={profile.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-cyan/50 hover:text-cyan"
-          >
-            <Linkedin size={16} aria-hidden="true" />
-            LinkedIn
-          </a>
-        </div>
+        <Reveal delay={0.15} className="mt-8"><ContactForm /></Reveal>
+
       </div>
     </section>
   );
