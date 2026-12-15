@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { LazyMotion, domAnimation, MotionConfig } from "framer-motion";
 import { PointerSpotlight, ScrollProgress } from "@/components/motion";
 import { profile } from "@/lib/data";
@@ -90,11 +89,9 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <body className={`${inter.variable} ${sora.variable} ${jetBrainsMono.variable} font-sans antialiased`}>
-        <ThemeProvider>
           <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation}><ScrollProgress /><PointerSpotlight />{children}</LazyMotion></MotionConfig>
-        </ThemeProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

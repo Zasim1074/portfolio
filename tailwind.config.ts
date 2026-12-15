@@ -11,15 +11,15 @@ const config: Config = {
       colors: {
         bg: {
           DEFAULT: "#f8fafc",
-          dark: "#0a0f1c",
+          dark: "#0a090e",
         },
         surface: {
           DEFAULT: "#ffffff",
-          dark: "#0e1626",
+          dark: "#17151c",
         },
         surface2: {
           DEFAULT: "#f1f5f9",
-          dark: "#111c2e",
+          dark: "#24212a",
         },
         border: {
           DEFAULT: "#e2e8f0",
@@ -27,17 +27,17 @@ const config: Config = {
         },
         ink: {
           DEFAULT: "#0f172a",
-          dark: "#e2e8f0",
+          dark: "#f2eff2",
         },
         muted: {
           DEFAULT: "#526174",
-          dark: "#94a3b8",
+          dark: "#aaa5ae",
         },
         accent: {
           DEFAULT: "#1d4ed8",
-          dark: "#60a5fa",
+          dark: "#e5dfe8",
         },
-        cyan: { DEFAULT: "#06b6d4" },
+        cyan: { DEFAULT: "#d4cbd6" },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

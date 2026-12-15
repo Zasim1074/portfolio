@@ -1,5 +1,14 @@
 import { skills } from "@/lib/data";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Database, Monitor, Server, TestTube2, Wrench } from "lucide-react";
+
+const skillIcons = {
+  Frontend: Monitor,
+  Backend: Server,
+  Database,
+  Testing: TestTube2,
+  "Tools & Deployment": Wrench,
+};
 
 export function Skills() {
   return (
@@ -10,17 +19,33 @@ export function Skills() {
             Technical Skills
           </h2>
         </Reveal>
-        <div className="mt-8 space-y-6">
-          {skills.map((group) => (
+        <Reveal delay={0.05} className="mt-3">
+          <p className="font-display text-3xl font-semibold tracking-tight text-ink-dark sm:text-4xl">
+            Tools across the full product stack.
+          </p>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-dark">
+            A practical toolkit for building interfaces, APIs, databases, tests, and production deployments.
+          </p>
+        </Reveal>
+        <div className="skills-grid mt-8">
+          {skills.map((group, index) => (
             <Reveal
               key={group.group}
-              className="grid gap-4 border-b border-white/10 pb-6 last:border-none last:pb-0 sm:grid-cols-[180px_1fr]"
+              delay={index * 0.05}
+              className={`skill-group skill-group-${group.color}`}
             >
-              <h3 className="mono-label pt-2 text-muted-dark">{group.group}</h3>
-              <Stagger className="flex flex-wrap gap-2" delay={0.045}>
+              <div className="skill-group-heading">
+                {(() => {
+                  const Icon = skillIcons[group.group as keyof typeof skillIcons];
+                  return <Icon size={18} aria-hidden="true" />;
+                })()}
+                <h3>{group.group}</h3>
+                <small>{group.items.length} skills</small>
+              </div>
+              <Stagger className="mt-5 flex flex-wrap gap-2" delay={0.045}>
                 {group.items.map((item) => (
                   <StaggerItem key={item}>
-                    <span className="skill-chip badge border-white/10 bg-white/[0.03] text-ink-dark">
+                    <span className="skill-chip badge">
                       {item}
                     </span>
                   </StaggerItem>

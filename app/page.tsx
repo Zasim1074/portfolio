@@ -6,8 +6,7 @@ import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { Education } from "@/components/Education";
-import { Capabilities } from "@/components/Capabilities";
+import { PortraitTransition } from "@/components/PortraitTransition";
 
 export default function Home() {
   return (
@@ -21,12 +20,11 @@ export default function Home() {
       <Navbar />
       <main id="main-content">
         <Hero />
+        <PortraitTransition />
         <About />
         <Experience />
-        <Capabilities />
         <Projects />
         <Skills />
-        <Education />
         <Contact />
       </main>
       <Footer />

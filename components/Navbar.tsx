@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
-import { navLinks, profile } from "@/lib/data";
+import { navLinks } from "@/lib/data";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState("home");
@@ -45,28 +46,25 @@ export function Navbar() {
           : ""
       }`}
     >
-      <div className="section-inner flex h-16 items-center justify-between px-4 sm:px-8 lg:px-10">
+      <div className="section-inner flex h-16 items-center justify-between gap-3 px-4 sm:px-6 md:px-8 lg:px-10">
         <div>
           <Link
-            href="#home"
-            className="font-display text-lg font-bold tracking-tight text-ink dark:text-ink-dark"
-            onClick={(event) => {
-              event.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            href="/"
+            className="whitespace-nowrap font-display text-base font-bold tracking-tight text-ink dark:text-ink-dark sm:text-lg"
+
           >
-            Jaseem
-            <span className="text-accent dark:text-accent-dark">.codes</span>
+            jaseem
+            <span className="text-accent dark:text-accent-dark">-codes</span>
           </Link>
         </div>
 
-        <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
-          {navLinks.map((link) => {
-            const isActive = activeLink === link.href.replace("#", "");
+        <nav aria-label="Primary navigation" className="hidden items-center gap-2 text-xs font-medium md:flex lg:gap-4 lg:text-sm xl:gap-6">
+          {navLinks.filter((link) => link.href !== "#contact").map((link) => {
+            const isActive = link.href === "/work" ? pathname === "/work" : pathname === "/" && activeLink === link.href.replace("#", "");
             return (
               <a
                 key={link.href}
-                href={link.href}
+                href={link.href.startsWith("#") && pathname !== "/" ? `/${link.href}` : link.href}
                 aria-current={isActive ? "location" : undefined}
                 className={`relative isolate px-1 py-2 transition-colors ${
                   isActive
@@ -84,21 +82,11 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-700 px-4 py-2 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
-          >
-           Resume
-          </a>
-        </div>
+        <a href={pathname === "/" ? "#contact" : "/#contact"} className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 md:inline-flex lg:px-5 lg:text-sm">Contact</a>
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-ink-dark lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-ink-dark md:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -111,15 +99,15 @@ export function Navbar() {
       {open ? (
         <div
           id="mobile-navigation"
-          className="border-t border-white/10 bg-surface-dark/95 px-4 py-4 lg:hidden"
+          className="border-t border-white/10 bg-surface-dark/95 px-4 py-4 md:hidden"
         >
-          <nav className="flex flex-col gap-1">
+          <nav aria-label="Mobile navigation" className="section-inner grid gap-1 sm:grid-cols-2">
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={link.href.startsWith("#") && pathname !== "/" ? `/${link.href}` : link.href}
                 aria-current={
-                  activeLink === link.href.slice(1) ? "location" : undefined
+                  (link.href === "/work" ? pathname === "/work" : pathname === "/" && activeLink === link.href.slice(1)) ? "location" : undefined
                 }
                 onClick={() => setOpen(false)}
                 className="min-h-11 rounded-lg px-3 py-3 text-sm font-medium text-muted-dark transition-colors hover:bg-surface2-dark hover:text-ink-dark"
@@ -129,17 +117,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <ThemeToggle />
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-700 px-4 py-2 text-sm font-semibold text-white"
-            >
-             Resume
-            </a>
-          </div>
+
         </div>
       ) : null}
     </header>
