@@ -46,11 +46,11 @@ export function Navbar() {
           : ""
       }`}
     >
-      <div className="section-inner flex h-16 items-center justify-between px-4 sm:px-8 lg:px-10">
+      <div className="section-inner flex h-16 items-center justify-between gap-3 px-4 sm:px-6 md:px-8 lg:px-10">
         <div>
           <Link
             href="/"
-            className="font-display text-lg font-bold tracking-tight text-ink dark:text-ink-dark"
+            className="whitespace-nowrap font-display text-base font-bold tracking-tight text-ink dark:text-ink-dark sm:text-lg"
 
           >
             jaseem
@@ -58,7 +58,7 @@ export function Navbar() {
           </Link>
         </div>
 
-        <nav className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-2 text-xs font-medium md:flex lg:gap-4 lg:text-sm xl:gap-6">
           {navLinks.filter((link) => link.href !== "#contact").map((link) => {
             const isActive = link.href === "/work" ? pathname === "/work" : pathname === "/" && activeLink === link.href.replace("#", "");
             return (
@@ -82,11 +82,11 @@ export function Navbar() {
           })}
         </nav>
 
-        <a href={pathname === "/" ? "#contact" : "/#contact"} className="hidden min-h-11 items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 lg:inline-flex">Contact</a>
+        <a href={pathname === "/" ? "#contact" : "/#contact"} className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 md:inline-flex lg:px-5 lg:text-sm">Contact</a>
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-ink-dark lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-ink-dark md:hidden"
           aria-label="Toggle navigation menu"
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -99,9 +99,9 @@ export function Navbar() {
       {open ? (
         <div
           id="mobile-navigation"
-          className="border-t border-white/10 bg-surface-dark/95 px-4 py-4 lg:hidden"
+          className="border-t border-white/10 bg-surface-dark/95 px-4 py-4 md:hidden"
         >
-          <nav className="flex flex-col gap-1">
+          <nav aria-label="Mobile navigation" className="section-inner grid gap-1 sm:grid-cols-2">
             {navLinks.map((link) => (
               <a
                 key={link.href}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { m as motion, useMotionValue, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { m as motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Check, Copy } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -115,7 +115,8 @@ export function TimelineLine({ children, className = "" }: { children: ReactNode
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 65%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 26 });
-  return <div ref={ref} className={`relative ${className}`}><div aria-hidden="true" className="absolute bottom-2 left-[9px] top-2 w-px bg-white/10"><motion.div className="h-full origin-top bg-gradient-to-b from-stone-400 to-cyan" style={{ scaleY: reduce ? 1 : scaleY }} /></div>{children}</div>;
+  const pointerTop = useTransform(scrollYProgress, [0, 1], ["2rem", "calc(100% - 2rem)"]);
+  return <div ref={ref} className={`relative ${className}`}><div aria-hidden="true" className="timeline-line absolute bottom-2 left-[9px] top-2 w-px bg-white/10"><motion.div className="h-full origin-top bg-gradient-to-b from-stone-400 to-cyan" style={{ scaleY: reduce ? 1 : scaleY }} /></div><motion.span aria-hidden="true" className="timeline-mobile-pointer absolute left-[-6px] z-10 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-cyan bg-bg-dark shadow-[0_0_0_5px_rgba(6,182,212,0.12)] sm:hidden" style={{ top: pointerTop }} />{children}</div>;
 }
 
 const pipeline = ["Approved audit reports", "Weekly scheduled job", "Batch sent to Claude API", "Stored in database", "Shown in client portal"];

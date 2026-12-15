@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { work } from "@/lib/work";
+import { featuredWork } from "@/lib/work";
 import { ProjectTile } from "@/components/ProjectTile";
 
 export function ProjectRail() {
@@ -43,7 +43,7 @@ export function ProjectRail() {
   return <div ref={sectionRef} className={`project-rail-section ${reduced ? "project-rail-reduced" : ""}`} style={!reduced && layout.distance ? { height: layout.height + layout.distance } : undefined}>
     <div className="project-rail-sticky" style={!reduced ? { top: layout.top } : undefined}>
       <div ref={railRef} className="project-rail" tabIndex={0} role="region" aria-label="Selected projects, scroll horizontally to view more">
-        {work.map((project) => <ProjectTile key={project.number} title={project.title} category={project.category} image={project.image} description={project.description} repo={project.repo} live={project.live} />)}
+        {featuredWork.map((project) => <ProjectTile key={project.number} title={project.title} category={project.category} image={project.image} description={project.description} repo={project.repo} live={project.live} />)}
       </div>
     </div>
   </div>;

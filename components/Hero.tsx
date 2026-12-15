@@ -17,7 +17,7 @@ export function Hero() {
     <div className="studio-hero-sticky">
       <HeroVisual />
       <div className="studio-orbit" aria-hidden="true" />
-      <div className="studio-meta"><span>PORTFOLIO / 2026</span><span>AVAILABLE FOR OPPORTUNITIES <i /></span></div>
+      <div className="studio-meta"><span>AVAILABLE FOR OPPORTUNITIES <i /></span></div>
       <div className="studio-name" aria-hidden="true">JASEEM<br /><span>QURAISHI</span></div>
       <motion.div className="studio-portrait" style={reduced ? undefined : { y: portraitY, scale: portraitScale }}>
         <Image src={profile.profileImageUrl} alt="AI-generated professional portrait of Jaseem Quraishi" fill priority sizes="(max-width: 700px) 100vw, 55vw" className="object-contain object-bottom" />

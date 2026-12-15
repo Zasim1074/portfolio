@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
-import { work } from "@/lib/work";
+import { featuredWork, work } from "@/lib/work";
 
-function ProjectShowcase({ project }: { project: (typeof work)[number] }) {
+function ProjectShowcase({ project, position }: { project: (typeof work)[number]; position: number }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -33,7 +33,7 @@ function ProjectShowcase({ project }: { project: (typeof work)[number] }) {
         </div>
         <div className="device-base" />
       </motion.div>
-      <span className="device-caption">{Number(project.number)} / {work.length}</span>
+      <span className="device-caption">{position} / {featuredWork.length}</span>
     </div>
   </article>;
 }
@@ -76,7 +76,7 @@ export function FeaturedDevice() {
   return <div ref={sectionRef} className={`featured-rail-section ${reduced ? "featured-rail-reduced" : ""}`} style={!reduced && layout.distance ? { height: layout.height + layout.distance } : undefined}>
     <div className="featured-rail-sticky" style={!reduced ? { top: layout.top } : undefined}>
       <div ref={railRef} className="featured-rail" tabIndex={0} role="region" aria-label="Selected projects. Scroll horizontally to view all projects.">
-        {work.map((project) => <ProjectShowcase key={project.number} project={project} />)}
+        {featuredWork.map((project, index) => <ProjectShowcase key={project.number} project={project} position={index + 1} />)}
 
       </div>
     </div>

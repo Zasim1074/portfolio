@@ -49,3 +49,7 @@ export const work = [
     repo: "https://github.com/Zasim1074/safeai-ops-dashboard", live: "", image: "/projects/servicepulse.png",
   },
 ];
+
+export const featuredWork = work.filter(
+  (project) => project.title !== "ServicePulse" && project.title !== "Hotel Sanwariya",
+);
