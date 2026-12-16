@@ -2,9 +2,11 @@ import { FileText, MapPin } from "lucide-react";
 import { ExperienceHighlights } from "@/components/ExperienceHighlights";
 import { experience, profile } from "@/lib/data";
 import {
+  Magnetic,
   Reveal,
   Stagger,
   StaggerItem,
+  TextReveal,
   TimelineLine,
 } from "@/components/motion";
 
@@ -17,23 +19,23 @@ export function Experience() {
     >
       <div className="section-inner">
         <Reveal>
-          <h2 id="experience-title" className="mono-label text-cyan">
-            Experience
+          <h2 id="experience-title" className="reel-section-label">
+            {"// EXPERIENCE"}
           </h2>
         </Reveal>
         <Reveal delay={0.05}>
           <p className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink-dark sm:text-4xl">
-            Product engineering work with real business context.
+            <TextReveal text="Product engineering work with real business context." />
           </p>
         </Reveal>
-        <Reveal delay={0.1} className="mt-6"><a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-white/60"><FileText size={16} aria-hidden="true" /> View Resume</a></Reveal>
+        <Reveal delay={0.1} className="mt-6"><Magnetic><a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#292929] bg-[#141414] px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-[#555555] hover:bg-[#202020]"><FileText size={16} aria-hidden="true" /> View Resume</a></Magnetic></Reveal>
         <TimelineLine className="experience-timeline mt-9 pl-0 sm:pl-9">
           {experience.map((job) => (
             <article
               key={job.company}
-              className="relative rounded-3xl border border-white/10 bg-surface-dark/80 p-5 sm:p-8"
+              className="border-beam relative rounded-3xl border border-[#292929] bg-[#141414] p-5 sm:p-8"
             >
-              <div className="flex flex-col gap-3 border-b border-white/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-col gap-3 border-b border-[#292929] pb-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-xl font-semibold text-ink-dark">
                     {job.role}

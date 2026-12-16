@@ -15,7 +15,7 @@ const validForm = {
 function fillForm() {
   fireEvent.change(screen.getByLabelText("Name"), { target: { value: validForm.name } });
   fireEvent.change(screen.getByLabelText("Email"), { target: { value: validForm.email } });
-  fireEvent.change(screen.getByLabelText("Mobile number (optional)"), { target: { value: validForm.phone } });
+  fireEvent.change(screen.getByLabelText("Mobile number"), { target: { value: validForm.phone } });
   fireEvent.change(screen.getByLabelText("LinkedIn or business profile (optional)"), { target: { value: validForm.profileUrl } });
   fireEvent.change(screen.getByLabelText("Message"), { target: { value: validForm.message } });
 }
@@ -68,5 +68,37 @@ describe("ContactForm", () => {
     fillForm();
     await user.click(screen.getByRole("button", { name: /send message/i }));
     expect(await screen.findByRole("status")).toHaveTextContent("Could not send");
+  });
+
+  it("allows submitting with phone number only when email is empty", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: vi.fn().mockResolvedValue({ message: "Thanks! Your message has been submitted." }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: validForm.name } });
+    fireEvent.change(screen.getByLabelText("Mobile number"), { target: { value: validForm.phone } });
+    fireEvent.change(screen.getByLabelText("Message"), { target: { value: validForm.message } });
+
+    await user.click(screen.getByRole("button", { name: /send message/i }));
+
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Thanks!"));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("requires either email or mobile number before submitting", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: validForm.name } });
+    fireEvent.change(screen.getByLabelText("Message"), { target: { value: validForm.message } });
+
+    await user.click(screen.getByRole("button", { name: /send message/i }));
+
+    expect(await screen.findByRole("status")).toHaveTextContent("Please provide an email address or mobile number.");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

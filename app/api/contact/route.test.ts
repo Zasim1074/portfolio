@@ -57,7 +57,24 @@ describe("contact API", () => {
     const POST = await loadPost();
     const response = await POST(request({ ...validBody, email: "not-an-email" }));
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ message: "Please check your name, email, message and optional contact details." });
+    expect(await response.json()).toEqual({ message: "Please check your name, message, and provide an email or mobile number." });
+  });
+
+  it("rejects submissions missing both email and phone", async () => {
+    const POST = await loadPost();
+    const response = await POST(request({ ...validBody, email: "", phone: "" }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ message: "Please check your name, message, and provide an email or mobile number." });
+  });
+
+  it("accepts submissions with phone only when email is omitted", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    const POST = await loadPost();
+    const response = await POST(request({ ...validBody, email: "" }, { "x-forwarded-for": "203.0.113.15" }));
+    expect(response.status).toBe(200);
+    const payload = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(payload.reply_to).toBeUndefined();
   });
 
   it("returns 503 when email delivery is not configured", async () => {

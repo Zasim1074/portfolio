@@ -22,10 +22,10 @@ export default function AboutPage() {
         <h2 id="about-connect-title" className="mono-label text-cyan">Connect</h2>
         <p className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink-dark sm:text-4xl">You can connect with me on</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-ink-dark hover:border-white/60"><Linkedin size={16} aria-hidden="true" /> LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-ink-dark hover:border-white/60"><Github size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a href={`mailto:${profile.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-ink-dark hover:border-white/60"><Mail size={16} aria-hidden="true" /> Email</a>
-          <Link href="/#contact" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950"><MessageSquare size={16} aria-hidden="true" /> Send an enquiry</Link>
+          <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#292929] bg-[#141414] px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-[#555555] hover:bg-[#202020]"><Linkedin size={16} aria-hidden="true" /> LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#292929] bg-[#141414] px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-[#555555] hover:bg-[#202020]"><Github size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <a href={`mailto:${profile.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#292929] bg-[#141414] px-5 py-3 text-sm font-semibold text-ink-dark transition-colors hover:border-[#555555] hover:bg-[#202020]"><Mail size={16} aria-hidden="true" /> Email</a>
+          <Link href="/#contact" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#080808]"><MessageSquare size={16} aria-hidden="true" /> Send an enquiry</Link>
         </div>
       </div></section></main>
     <Footer />

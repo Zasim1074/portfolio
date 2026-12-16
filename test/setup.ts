@@ -1,6 +1,15 @@
 import "@testing-library/jest-dom/vitest";
 import React from "react";
-import { vi } from "vitest";
+import { afterAll, vi } from "vitest";
+
+const rafFallback = (cb: FrameRequestCallback) => setTimeout(() => cb(Date.now()), 16) as unknown as number;
+if (typeof globalThis.requestAnimationFrame === "undefined") {
+  globalThis.requestAnimationFrame = rafFallback;
+  globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
+}
+afterAll(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 120));
+});
 
 vi.mock("next/image", () => ({
   default: ({ src, alt, fill: _fill, priority: _priority, sizes: _sizes, ...props }: {

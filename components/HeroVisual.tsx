@@ -10,6 +10,8 @@ export function HeroVisual() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || reduced || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const probe = document.createElement("canvas");
+    if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) return;
     let disposed = false;
     let cleanup = () => {};
     import("three").then((THREE) => {

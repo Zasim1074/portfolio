@@ -27,8 +27,11 @@ export async function POST(request: Request) {
     try { validProfileUrl = ["https:", "http:"].includes(new URL(profileUrl).protocol); } catch { validProfileUrl = false; }
   }
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  if (name.length < 2 || name.length > 80 || email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10 || message.length > 5000 || phone.length > 25 || (phone && !/^[+0-9 ()\-.]+$/.test(phone)) || profileUrl.length > 500 || !validProfileUrl) {
-    return NextResponse.json({ message: "Please check your name, email, message and optional contact details." }, { status: 400 });
+  const validEmail = !email || (email.length <= 160 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+  const validPhone = !phone || (phone.length <= 25 && /^[+0-9 ()\-.]+$/.test(phone) && phone.replace(/\D/g, "").length >= 6);
+  const hasContactMethod = Boolean(email || phone);
+  if (name.length < 2 || name.length > 80 || !hasContactMethod || !validEmail || !validPhone || message.length < 10 || message.length > 5000 || profileUrl.length > 500 || !validProfileUrl) {
+    return NextResponse.json({ message: "Please check your name, message, and provide an email or mobile number." }, { status: 400 });
   }
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.INQUIRY_FROM_EMAIL;
@@ -37,7 +40,13 @@ export async function POST(request: Request) {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ from, to: [profile.email], reply_to: email, subject: "New portfolio enquiry", text: [`Name: ${name}`, `Email: ${email}`, ...(phone ? [`Mobile: ${phone}`] : []), ...(profileUrl ? [`Profile: ${profileUrl}`] : []), "", message].join("\n") }),
+      body: JSON.stringify({
+        from,
+        to: [profile.email],
+        ...(email ? { reply_to: email } : {}),
+        subject: "New portfolio enquiry",
+        text: [`Name: ${name}`, ...(email ? [`Email: ${email}`] : []), ...(phone ? [`Mobile: ${phone}`] : []), ...(profileUrl ? [`Profile: ${profileUrl}`] : []), "", message].join("\n"),
+      }),
     });
     if (!response.ok) throw new Error("Email provider rejected the request");
     return NextResponse.json({ message: "Thanks! Your message has been submitted." });

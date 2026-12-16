@@ -35,26 +35,31 @@ export const skills = [
   {
     group: "Frontend",
     color: "blue",
+    focus: "Interfaces, state architecture & responsive systems",
     items: [ "React.js", "Next.js", "TypeScript", "JavaScript", "Redux", "TanStack Query", "Tailwind CSS", "shadcn/ui", "HTML", "CSS"]
   },
   {
     group: "Backend",
     color: "cyan",
+    focus: "REST services, auth flows & real-time pipelines",
     items: [ "Python", "FastAPI", "SQLAlchemy", "Pydantic", "REST APIs", "JWT Authentication", "WebSockets"]
   },
   {
     group: "Database",
     color: "purple",
+    focus: "Relational modeling, querying & schema migrations",
     items: [ "PostgreSQL", "SQLite", "Relational Database Design", "Alembic", "Database Migrations"]
   },
   {
     group: "Testing",
     color: "green",
+    focus: "Automated frontend, backend & API verification",
     items: [ "Pytest", "React Testing Library", "API Testing", "Postman" ]
   },
   {
     group: "Tools & Deployment",
     color: "orange",
+    focus: "Version control, containers & production delivery",
     items: [ "Git", "GitHub", "Docker", "Vercel", "Railway", "cPanel", "WHM" ]
   }
 ];
