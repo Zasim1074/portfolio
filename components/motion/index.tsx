@@ -13,10 +13,10 @@ function useViewportEntry(reduced: boolean | null) {
     if (reduced) { setEntered(true); return; }
     const element = ref.current;
     if (!element) return;
-    const fallback = window.setTimeout(() => setEntered(true), 850);
+    const fallback = window.setTimeout(() => setEntered(true), 600);
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setEntered(true); observer.disconnect(); window.clearTimeout(fallback); }
-    }, { threshold: 0.1 });
+    }, { rootMargin: "100px 0px", threshold: 0.01 });
     observer.observe(element);
     return () => { observer.disconnect(); window.clearTimeout(fallback); };
   }, [reduced]);
@@ -72,7 +72,7 @@ export function ScrollProgress() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-  return <motion.div aria-hidden="true" className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-stone-400 to-white" style={{ scaleX: reduce ? 1 : scaleX }} />;
+  return <motion.div aria-hidden="true" className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#555555] to-white" style={{ scaleX: reduce ? 1 : scaleX }} />;
 }
 
 function HoverSpotlight({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -116,7 +116,7 @@ export function TimelineLine({ children, className = "" }: { children: ReactNode
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 65%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 26 });
   const pointerTop = useTransform(scrollYProgress, [0, 1], ["2rem", "calc(100% - 2rem)"]);
-  return <div ref={ref} className={`relative ${className}`}><div aria-hidden="true" className="timeline-line absolute bottom-2 left-[9px] top-2 w-px bg-white/10"><motion.div className="h-full origin-top bg-gradient-to-b from-stone-400 to-cyan" style={{ scaleY: reduce ? 1 : scaleY }} /></div><motion.span aria-hidden="true" className="timeline-mobile-pointer absolute left-[-6px] z-10 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-cyan bg-bg-dark shadow-[0_0_0_5px_rgba(6,182,212,0.12)] sm:hidden" style={{ top: pointerTop }} />{children}</div>;
+  return <div ref={ref} className={`relative ${className}`}><div aria-hidden="true" className="timeline-line absolute bottom-2 left-[9px] top-2 w-px bg-[#292929]"><motion.div className="h-full origin-top bg-gradient-to-b from-[#555555] to-white" style={{ scaleY: reduce ? 1 : scaleY }} /></div><motion.span aria-hidden="true" className="timeline-mobile-pointer absolute left-[-6px] z-10 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-white bg-[#080808] shadow-[0_0_0_5px_rgba(255,255,255,0.08)] sm:hidden" style={{ top: pointerTop }} />{children}</div>;
 }
 
 const pipeline = ["Approved audit reports", "Weekly scheduled job", "Batch sent to Claude API", "Stored in database", "Shown in client portal"];
@@ -141,7 +141,7 @@ export function CopyEmailButton({ email }: { email: string }) {
     try { await navigator.clipboard.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 1800); }
     catch { window.location.href = `mailto:${email}`; }
   };
-  return <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-stone-400 to-white px-5 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5"><motion.span animate={{ rotate: reduce ? 0 : copied ? 0 : -35, scale: copied ? 1 : 0.92 }} transition={{ duration: reduce ? 0 : 0.25 }} aria-hidden="true">{copied ? <Check size={17} /> : <Copy size={17} />}</motion.span>{copied ? "Copied" : email}<span className="sr-only" aria-live="polite">{copied ? "Email copied to clipboard" : ""}</span></button>;
+  return <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-[#080808] transition-transform hover:-translate-y-0.5"><motion.span animate={{ rotate: reduce ? 0 : copied ? 0 : -35, scale: copied ? 1 : 0.92 }} transition={{ duration: reduce ? 0 : 0.25 }} aria-hidden="true">{copied ? <Check size={17} /> : <Copy size={17} />}</motion.span>{copied ? "Copied" : email}<span className="sr-only" aria-live="polite">{copied ? "Email copied to clipboard" : ""}</span></button>;
 }
 
 export function PointerSpotlight() {
@@ -158,4 +158,162 @@ export function PointerSpotlight() {
     return () => { window.removeEventListener("pointermove", move); if (frame.current !== null) cancelAnimationFrame(frame.current); };
   }, []);
   return <div ref={ref} aria-hidden="true" className="pointer-spotlight pointer-events-none fixed inset-0 z-0" />;
+}
+
+export function Magnetic({ children, className = "", strength = 0.22 }: { children: ReactNode; className?: string; strength?: number }) {
+  const reduce = useReducedMotion();
+  const [finePointer, setFinePointer] = useState(false);
+  const x = useSpring(useMotionValue(0), { stiffness: 260, damping: 20 });
+  const y = useSpring(useMotionValue(0), { stiffness: 260, damping: 20 });
+
+  useEffect(() => {
+    setFinePointer(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  }, []);
+
+  return (
+    <motion.div
+      className={`inline-flex ${className}`}
+      style={finePointer && !reduce ? { x, y } : undefined}
+      onMouseMove={(event) => {
+        if (!finePointer || reduce) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
+        y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
+      }}
+      onMouseLeave={() => {
+        x.set(0);
+        y.set(0);
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function TextReveal({
+  text,
+  className = "",
+  delay = 0,
+  by = "word",
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  by?: "word" | "line";
+}) {
+  const reduce = useReducedMotion();
+  const { ref, entered } = useViewportEntry(reduce);
+  const parts = by === "line" ? [text] : text.split(" ");
+
+  return (
+    <span ref={ref as never} className={`inline-block ${className}`} aria-label={by === "word" ? text : undefined}>
+      {parts.map((part, index) => (
+        <span
+          key={`${part}-${index}`}
+          className="inline-block align-bottom"
+          aria-hidden={by === "word" ? "true" : undefined}
+        >
+          <motion.span
+            className="inline-block"
+            initial={false}
+            animate={entered ? { y: 0, opacity: 1 } : { y: 12, opacity: 0.85 }}
+            transition={{
+              duration: reduce ? 0 : 0.52,
+              delay: reduce ? 0 : delay + index * 0.03,
+              ease,
+            }}
+          >
+            {part}
+            {by === "word" && index < parts.length - 1 ? "\u00A0" : ""}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function ScrollParallax({ children, className = "", offset = 28 }: { children: ReactNode; className?: string; offset?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const rawY = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
+  const y = useSpring(rawY, { stiffness: 120, damping: 28 });
+
+  return (
+    <motion.div ref={ref} className={className} style={reduce ? undefined : { y }}>
+      {children}
+    </motion.div>
+  );
+}
+
+const ribbonItems = [
+  "REACT.JS",
+  "NEXT.JS",
+  "TYPESCRIPT",
+  "PYTHON",
+  "FASTAPI",
+  "POSTGRESQL",
+  "AI WORKFLOWS",
+  "DOCKER",
+  "SYSTEM DESIGN",
+];
+
+export function VelocityRibbon() {
+  const reduce = useReducedMotion();
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || reduce || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let offset = 0;
+    let lastScrollY = window.scrollY;
+    let boost = 0;
+    let frame = 0;
+
+    const tick = () => {
+      const delta = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      boost = Math.min(2.6, Math.max(-2.6, boost * 0.92 + delta * 0.04));
+
+      const halfWidth = track.scrollWidth / 2;
+      if (halfWidth > 0) {
+        offset -= 0.45 + Math.abs(boost) * 0.65;
+        if (offset <= -halfWidth) offset += halfWidth;
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (!frame) frame = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    });
+    observer.observe(track);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [reduce]);
+
+  const content = ribbonItems.map((item) => (
+    <span key={item} className="velocity-ribbon-item">
+      {item}
+      <i aria-hidden="true" />
+    </span>
+  ));
+
+  return (
+    <div className="velocity-ribbon" aria-hidden="true">
+      <div ref={trackRef} className={`velocity-ribbon-track ${reduce ? "velocity-ribbon-static" : ""}`}>
+        <div className="velocity-ribbon-group">{content}</div>
+        {!reduce && <div className="velocity-ribbon-group">{content}</div>}
+      </div>
+    </div>
+  );
 }

@@ -18,7 +18,7 @@ export function Education() {
           {education.map((edu) => (
             <Reveal
               key={edu.degree}
-              className="rounded-3xl border border-white/10 bg-surface-dark/80 p-6 sm:p-8"
+              className="rounded-3xl border border-[#292929] bg-[#141414] p-6 sm:p-8"
             >
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                 <div>

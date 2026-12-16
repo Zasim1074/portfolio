@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-bg-dark/70 py-8">
+    <footer className="border-t border-[#292929] bg-[#0D0D0D] py-8">
       <div className="section-inner grid gap-4 px-4 text-sm text-muted-dark sm:grid-cols-3 sm:items-center sm:px-8">
         <div>
           <p className="font-medium text-ink-dark">{profile.name}</p>
