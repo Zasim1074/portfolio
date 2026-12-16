@@ -230,77 +230,327 @@ html:not(.dark) .card {
   animation: status-pulse 2s ease-out infinite;
 }
 .skill-chip {
-  border-color: rgb(148 163 184 / 0.16);
-  background: rgb(255 255 255 / 0.035);
-  color: #e2e8f0;
+  border-color: rgb(255 255 255 / 0.14);
+  background: #2e2e2e;
+  color: #f2eff2;
   transition:
     transform 180ms ease,
     border-color 180ms ease,
-    background-color 180ms ease;
+    background-color 180ms ease,
+    color 180ms ease;
 }
-.skills-grid {
+.skills-rail-section {
+  position: relative;
+  margin-top: 2rem;
+}
+.skills-rail-sticky {
+  position: sticky;
+  top: 4.75rem;
+}
+.skills-stage-shell {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 50% 35%, #2e2e2e 0%, #171717 50%, #0b0a0e 88%);
+  perspective: 1200px;
+}
+.skills-stage-orbit {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(72%, 540px);
+  aspect-ratio: 1;
+  border: 1px dashed rgb(255 255 255 / 0.09);
+  border-radius: 9999px;
+  box-shadow: 0 0 0 56px rgb(255 255 255 / 0.02), 0 0 0 112px rgb(255 255 255 / 0.015);
+  pointer-events: none;
+}
+.skills-stage-hud {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+.skills-domain-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.15rem;
+}
+.skills-domain-tabs::-webkit-scrollbar {
+  display: none;
+}
+.skills-domain-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: none;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 9999px;
+  background: rgb(46 46 46 / 0.55);
+  color: #c7c0cb;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+.skills-domain-tab > span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.65rem;
+  opacity: 0.72;
+}
+.skills-domain-tab:hover {
+  border-color: rgb(255 255 255 / 0.36);
+  background: #2e2e2e;
+  color: #f7f4f7;
+}
+.skills-domain-tab[aria-pressed="true"] {
+  border-color: #f6f3f4;
+  background: #f6f3f4;
+  color: #141118;
+}
+.skills-domain-tab[aria-pressed="true"] > span {
+  opacity: 0.65;
+}
+.skills-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+  color: #c7c0cb;
+  font: 600 0.66rem/1 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.14em;
+}
+.skills-progress-track {
+  width: 5.5rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.14);
+}
+.skills-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, #9f98a6, #ffffff);
+}
+.skills-stage-perspective {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.85rem;
+  transform-style: preserve-3d;
+}
+.skills-rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 0.5rem 0.25rem 0.75rem;
+}
+.skills-rail::-webkit-scrollbar {
+  display: none;
+}
+.skill-stage-item {
+  flex: 0 0 clamp(275px, 32vw, 370px);
+  min-width: 0;
+}
+.skill-stage-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.35rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at 82% 14%, #2e2e2e 0%, #1d1d1f 56%, #121214 100%);
+  box-shadow:
+    0 22px 44px rgb(0 0 0 / 0.42),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.skill-stage-item[data-active="true"] .skill-stage-card {
+  border-color: rgb(255 255 255 / 0.38);
+  box-shadow:
+    0 26px 56px rgb(0 0 0 / 0.56),
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+.skill-stage-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.skill-stage-index {
+  color: #b5aeb9;
+  font: 600 0.65rem/1 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.16em;
+}
+.skill-stage-icon {
   display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 9999px;
+  background: #2e2e2e;
+  color: #f4f0f5;
+}
+.skill-stage-header {
+  margin-top: 1.05rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+.skill-stage-header h3 {
+  color: #f7f4f7;
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.skill-stage-header small {
+  color: #aaa4ae;
+  font: 600 0.62rem/1 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.skill-stage-focus {
+  margin-top: 0.45rem;
+  color: #b7b0bc;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.skill-stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-top: 1.05rem;
+  list-style: none;
+  padding: 0;
+}
+.skills-stage-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  color: #9e96a4;
+  font: 600 0.6rem/1.4 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.14em;
+}
+.skills-grid-reduced {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 1rem;
 }
-.skill-group {
-  --skill-accent: #22d3ee;
-  min-width: 0;
-  padding: 1.25rem;
-  border: 1px solid rgb(148 163 184 / 0.16);
-  border-radius: 1.25rem;
-  background: rgb(15 23 42 / 0.55);
+html.light .skills-stage-shell {
+  border-color: rgb(15 23 42 / 0.12);
+  background: radial-gradient(ellipse at 50% 35%, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
 }
-.skill-group-blue { --skill-accent: #60a5fa; }
-.skill-group-cyan { --skill-accent: #22d3ee; }
-.skill-group-purple { --skill-accent: #c084fc; }
-.skill-group-green { --skill-accent: #4ade80; }
-.skill-group-orange { --skill-accent: #fb923c; }
-.skill-group-heading {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: .75rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgb(148 163 184 / 0.13);
+html.light .skills-stage-orbit {
+  border-color: rgb(15 23 42 / 0.1);
+  box-shadow: 0 0 0 56px rgb(15 23 42 / 0.025), 0 0 0 112px rgb(15 23 42 / 0.015);
 }
-.skill-group-heading > svg {
-  color: var(--skill-accent);
-  flex-shrink: 0;
-}
-.skill-group-heading h3 {
-  color: #f8fafc;
-  font-size: .9rem;
-  font-weight: 650;
-}
-.skill-group-heading small {
-  color: #94a3b8;
-  font: 500 .68rem/1 monospace;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-html.light .skill-group {
-  border-color: rgb(15 23 42 / 0.11);
-  background: rgb(255 255 255 / 0.72);
-}
-html.light .skill-group-heading {
+html.light .skills-stage-hud,
+html.light .skills-stage-foot,
+html.light .skill-stage-header {
   border-color: rgb(15 23 42 / 0.1);
 }
-html.light .skill-group-heading h3,
+html.light .skills-domain-tab {
+  border-color: rgb(15 23 42 / 0.14);
+  background: rgb(255 255 255 / 0.72);
+  color: #475569;
+}
+html.light .skills-domain-tab:hover {
+  border-color: rgb(15 23 42 / 0.35);
+  color: #0f172a;
+}
+html.light .skills-domain-tab[aria-pressed="true"] {
+  border-color: #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+}
+html.light .skills-progress-meta,
+html.light .skills-stage-foot,
+html.light .skill-stage-index,
+html.light .skill-stage-header small,
+html.light .skill-stage-focus {
+  color: #475569;
+}
+html.light .skills-progress-track {
+  background: rgb(15 23 42 / 0.14);
+}
+html.light .skills-progress-fill {
+  background: linear-gradient(90deg, #64748b, #0f172a);
+}
+html.light .skill-stage-card {
+  border-color: rgb(15 23 42 / 0.12);
+  background: radial-gradient(ellipse at 82% 14%, #ffffff, #f8fafc 60%, #f1f5f9);
+  box-shadow: 0 16px 34px rgb(15 23 42 / 0.07);
+}
+html.light .skill-stage-item[data-active="true"] .skill-stage-card {
+  border-color: rgb(15 23 42 / 0.32);
+}
+html.light .skill-stage-icon {
+  border-color: rgb(15 23 42 / 0.14);
+  background: rgb(15 23 42 / 0.04);
+  color: #0f172a;
+}
+html.light .skill-stage-header h3,
 html.light .skill-chip {
   color: #0f172a;
 }
 html.light .skill-chip {
-  border-color: rgb(15 23 42 / 0.12);
+  border-color: rgb(15 23 42 / 0.14);
   background: rgb(15 23 42 / 0.035);
 }
-@media (min-width: 700px) {
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .skill-group:last-child { grid-column: 1 / -1; }
+@media (max-width: 540px) {
+  .skill-stage-item {
+    flex-basis: min(78vw, 320px);
+  }
+  .skills-stage-foot span:last-child {
+    display: none;
+  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .skill-chip:hover {
     transform: translateY(-2px);
-    @apply border-cyan/40 bg-cyan/5;
+    border-color: rgb(255 255 255 / 0.5);
+    background: rgb(255 255 255 / 0.12);
+    color: #ffffff;
+  }
+  html.light .skill-chip:hover {
+    border-color: rgb(15 23 42 / 0.38);
+    background: rgb(15 23 42 / 0.08);
+    color: #0f172a;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-stage-perspective {
+    transform: none !important;
   }
 }
 @keyframes status-pulse {

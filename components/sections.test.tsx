@@ -45,11 +45,18 @@ describe("portfolio sections", () => {
     expect(screen.getByRole("link", { name: /View Resume/i })).toHaveAttribute("target", "_blank");
   });
 
-  it("renders all skill groups and items", () => {
+  it("renders all skill groups, domain tabs, and items", () => {
     render(<Skills />);
     expect(screen.getByRole("heading", { name: "Technical Skills" })).toBeInTheDocument();
+    expect(screen.getByText(/05 DOMAINS · 33 TOOLS/i)).toBeInTheDocument();
+    ["Frontend", "Backend", "Database", "Testing", "Tools & Deployment"].forEach((group) => {
+      expect(screen.getByRole("heading", { name: group })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: new RegExp(group, "i") })).toBeInTheDocument();
+    });
     expect(screen.getByText("React.js")).toBeInTheDocument();
     expect(screen.getByText("FastAPI")).toBeInTheDocument();
+    expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
+    expect(screen.getByText("Docker")).toBeInTheDocument();
   });
 
   it("renders the contact section with the form", () => {
