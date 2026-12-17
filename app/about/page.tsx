@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return <>
-    <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-surface focus:p-3">Skip to content</a>
+    <a href="#main-content" className="skip-to-content">Skip to content</a>
     <Navbar />
     <main id="main-content" className="about-page"><h1 className="sr-only">About Jaseem Quraishi</h1><About showMoreLink={false} /><Education />
       <section className="section" aria-labelledby="about-connect-title"><div className="section-inner">

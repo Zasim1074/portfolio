@@ -80,7 +80,6 @@ export const engineeringHighlights = [
   { value: "~30%", label: "Fewer duplicate API calls", detail: "Built a shared API layer with caching, retries and centralized error handling." },
   { value: "~25%", label: "Lower server costs", detail: "Contributed to cost savings by batching LLM report-analysis requests." },
   { value: "~3h → 30m", label: "Faster deployments", detail: "Integrated automated deployment for eight frontend portals and two mobile apps." },
-  { value: "~10–15", label: "Daily CRM users", detail: "Built role-based CRM interfaces for internal sales and property workflows." },
   { value: "2 · 4 · 2 · 1", label: "Web, mobile and CRM delivery", detail: "Worked on 2 static websites, 4 dynamic portals and 2 mobile apps; built 1 CRM web application." },
 ];
 

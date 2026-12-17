@@ -17,13 +17,12 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return <>
-    <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-surface focus:p-3">Skip to content</a>
+    <a href="#main-content" className="skip-to-content">Skip to content</a>
     <Navbar />
     <main id="main-content" className="work-page">
       <section className="section-inner work-intro">
-        <Reveal><span className="work-kicker">{`// SELECTED WORK — 01 / ${String(work.length).padStart(2, "0")}`}</span></Reveal>
-        <Reveal delay={0.06}><h1>Work that<br /><span>speaks for itself.</span></h1></Reveal>
-        <Reveal delay={0.12}><div className="work-intro-bottom"><p>A selection of applications, experiments and client projects built around real workflows and useful ideas.</p><a href="#work-list">EXPLORE PROJECTS <ArrowDownRight size={16} /></a></div></Reveal>
+        <Reveal><h1>From real problems<br /><span>to working software.</span></h1></Reveal>
+        <Reveal delay={0.12}><div className="work-intro-bottom"><p>Explore how I turn complex workflows into usable software — from full-stack recruiting and inventory platforms to AI reliability experiments and client websites. Dive into the features, technical decisions and source code.</p><a href="#work-list">EXPLORE {work.length} PROJECTS <ArrowDownRight size={16} /></a></div></Reveal>
       </section>
       <section id="work-list" className="section-inner work-list" aria-label="Selected projects">
         {work.map((project) => <Reveal as="article" key={project.number} className="work-item">
@@ -34,7 +33,7 @@ export default function WorkPage() {
           </div>
         </Reveal>)}
       </section>
-      <section className="section-inner work-end"><div><span className="work-kicker">{"// HAVE AN IDEA?"}</span><h2>Let&apos;s make<br />something useful.</h2></div><Link href="/#contact">Get in touch <ArrowUpRight size={19} /></Link></section>
+      <section className="section-inner work-end"><p className="mono-label">Have an idea? Let&apos;s build something useful. <Link href="/#contact">Get in touch <ArrowUpRight size={13} /></Link></p></section>
     </main>
     <Footer />
   </>;

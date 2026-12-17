@@ -1,7 +1,10 @@
 "use client";
 
+import { useMobileEntrance } from "@/lib/hooks";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Database, Monitor, Server, TestTube2, Wrench } from "lucide-react";
@@ -23,6 +26,7 @@ const skillIcons = {
 const totalTools = skills.reduce((sum, group) => sum + group.items.length, 0);
 
 export function Skills() {
+  const mobileEntrance = useMobileEntrance();
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -112,8 +116,9 @@ export function Skills() {
         scrollTrigger: {
           trigger: section,
           pin: true,
+          pinSpacing: true,
           scrub: 0.45,
-          start: "top top",
+          start: () => mobileEntrance ? "top " + (document.querySelector(".glass-header")?.getBoundingClientRect().height ?? 64) + "px" : "top top",
           end: () => `+=${Math.max(1, getTravelDistance())}`,
           invalidateOnRefresh: true,
           anticipatePin: 1,
@@ -162,7 +167,7 @@ export function Skills() {
       scrollTriggerRef.current = null;
       ctx.revert();
     };
-  }, [applyCylindricalTransforms, getTravelDistance, reducedMotion]);
+  }, [applyCylindricalTransforms, getTravelDistance, reducedMotion, mobileEntrance]);
 
   const scrollToDomain = (index: number) => {
     const targetIdx = Math.max(0, Math.min(skills.length - 1, index));
@@ -204,14 +209,13 @@ export function Skills() {
         )}
 
         {/* Stationary top exhibition header */}
-        <header className="projects-exhibition-header">
+        <motion.header className="projects-exhibition-header" initial={reducedMotion ? false : { x: -320, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: false, amount: mobileEntrance ? 0.05 : 0.15 }} transition={{ duration: reducedMotion ? 0 : mobileEntrance ? 0.35 : 0.65, ease: "easeOut" }}>
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
             <span className="reel-section-label">{"// EXPERTISE"}</span>
-            <span className="projects-exhibition-scroll-hint">
-              {String(skills.length).padStart(2, "0")} DOMAINS · {totalTools} TOOLS
-            </span>
+
           </div>
           <h2 id="skills-title">Technical Skills.</h2>
+          <div className="skills-exhibition-tab-row">
           <div className="skills-exhibition-tabs" role="group" aria-label="Skill domains">
             {skills.map((group, index) => (
               <button
@@ -226,7 +230,11 @@ export function Skills() {
               </button>
             ))}
           </div>
-        </header>
+            <span className="projects-exhibition-scroll-hint">
+              {String(skills.length).padStart(2, "0")} DOMAINS · {totalTools} TOOLS
+            </span>
+          </div>
+        </motion.header>
 
         {/* Horizontally scrolling 3D cylindrical track */}
         <div
