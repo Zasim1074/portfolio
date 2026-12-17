@@ -3,17 +3,11 @@
 import { useMobileEntrance } from "@/lib/hooks";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Database, Monitor, Server, TestTube2, Wrench } from "lucide-react";
 import { skills } from "@/lib/data";
-
-const ProjectsCylindricalCanvas = dynamic(
-  () => import("@/components/ProjectsCylindricalCanvas").then((mod) => mod.ProjectsCylindricalCanvas),
-  { ssr: false },
-);
 
 const skillIcons = {
   Frontend: Monitor,
@@ -195,9 +189,6 @@ export function Skills() {
         aria-labelledby="skills-title"
         className="projects-exhibition"
       >
-        {!reducedMotion && (
-          <ProjectsCylindricalCanvas progressRef={progressRef} projectCount={skills.length} />
-        )}
 
         {/* Stationary top exhibition header */}
         <motion.header className="projects-exhibition-header" initial={reducedMotion ? false : { x: -320, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: false, amount: mobileEntrance ? 0.05 : 0.15 }} transition={{ duration: reducedMotion ? 0 : mobileEntrance ? 0.35 : 0.65, ease: "easeOut" }}>

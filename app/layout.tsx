@@ -3,6 +3,7 @@ import { Inter, Sora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LazyMotion, domAnimation, MotionConfig } from "framer-motion";
 import { PointerSpotlight, ScrollProgress } from "@/components/motion";
+import { HeroVisual } from "@/components/HeroVisual";
 import { profile } from "@/lib/data";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -91,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${sora.variable} ${jetBrainsMono.variable} font-sans antialiased`}>
-          <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation}><ScrollProgress /><PointerSpotlight />{children}</LazyMotion></MotionConfig>
+          <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation}><div className="global-globe" aria-hidden="true"><HeroVisual background /></div><ScrollProgress /><PointerSpotlight />{children}</LazyMotion></MotionConfig>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

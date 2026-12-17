@@ -55,7 +55,8 @@ export function Experience() {
         </motion.div>
         <div className="mt-9 space-y-5">
           {experience.map((job) => (
-            <div key={job.company} className="min-w-0">
+            <div key={job.company} className={job.company === profile.currentCompany ? "min-w-0 experience-pin-range" : "min-w-0"}>
+            <div className={job.company === profile.currentCompany ? "experience-pin-group" : undefined}>
             <motion.article {...slide(-1)}
               className="relative rounded-2xl border border-[#292929] bg-[#141414] p-5 sm:p-8"
             >
@@ -86,6 +87,7 @@ export function Experience() {
               </Stagger>
             </motion.article>
             {job.company === profile.currentCompany && <ExperienceHighlights />}
+            </div>
             </div>
           ))}
         </div>

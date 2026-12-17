@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 
-export function HeroVisual() {
+export function HeroVisual({ background = false }: { background?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
 
@@ -31,7 +31,7 @@ export function HeroVisual() {
       const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 });
       const ring = new THREE.Mesh(ringGeometry, ringMaterial);
       ring.rotation.x = 1.1;
-      group.add(ring);
+      if (!background) group.add(ring);
       const resize = () => {
         const { clientWidth, clientHeight } = canvas;
         if (!clientWidth || !clientHeight) return;
@@ -58,7 +58,7 @@ export function HeroVisual() {
       cleanup = () => { cancelAnimationFrame(frame); visibility.disconnect(); observer.disconnect(); geometry.dispose(); material.dispose(); ringGeometry.dispose(); ringMaterial.dispose(); renderer.dispose(); };
     }).catch(() => {});
     return () => { disposed = true; cleanup(); };
-  }, [reduced]);
+  }, [reduced, background]);
 
   return <canvas ref={canvasRef} className="reel-canvas" aria-hidden="true" />;
 }

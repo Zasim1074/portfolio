@@ -5,7 +5,6 @@ import { useMobileEntrance } from "@/lib/hooks";
 import { motion } from "framer-motion";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -13,11 +12,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Github } from "lucide-react";
 import { profile } from "@/lib/data";
 import { featuredWork } from "@/lib/work";
-
-const ProjectsCylindricalCanvas = dynamic(
-  () => import("@/components/ProjectsCylindricalCanvas").then((mod) => mod.ProjectsCylindricalCanvas),
-  { ssr: false },
-);
 
 export function ProjectsGallery3D() {
   const mobileEntrance = useMobileEntrance();
@@ -190,9 +184,6 @@ export function ProjectsGallery3D() {
         aria-labelledby="projects-title"
         className="projects-exhibition"
       >
-        {!reducedMotion && (
-          <ProjectsCylindricalCanvas progressRef={progressRef} projectCount={featuredWork.length} />
-        )}
 
         {/* Stationary top-left exhibition header */}
         <motion.header className="projects-exhibition-header" initial={reducedMotion ? false : { x: -320, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: false, amount: mobileEntrance ? 0.05 : 0.15 }} transition={{ duration: reducedMotion ? 0 : mobileEntrance ? 0.35 : 0.65, ease: "easeOut" }}>
