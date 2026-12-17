@@ -23,7 +23,7 @@ export function About({ showMoreLink = true }: { showMoreLink?: boolean }) {
               <div><span className="reel-status-dot" /> OPEN TO OPPORTUNITIES <span>INDIA / REMOTE</span></div>
             </Reveal>
           </ScrollParallax>
-          <motion.div initial={reduced ? false : { x: 320, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: false, amount: mobileEntrance ? 0.05 : 0.15 }} transition={{ duration: reduced ? 0 : mobileEntrance ? 0.35 : 0.65, ease: "easeOut" }}>
+          <motion.div initial={reduced || mobileEntrance ? false : { x: 320, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true, amount: mobileEntrance ? 0.05 : 0.15 }} transition={{ duration: reduced ? 0 : mobileEntrance ? 0.35 : 0.65, ease: "easeOut" }}>
             <Reveal><h2 id="about-title" className="reel-section-label">{"// SYSTEM PROFILE"}</h2></Reveal>
             <Reveal delay={0.05}><p className="reel-about-title"><TextReveal text="Hello, I'm" by="line" /><br /><TextReveal text="Jaseem Quraishi." by="line" delay={0.08} /></p></Reveal>
             <Reveal delay={0.1} className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-muted-dark">

@@ -21,7 +21,7 @@ describe("Navbar", () => {
     expect(screen.getByRole("link", { name: /jaseem\s*-codes/i })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "#projects");
     expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "#contact");
-    expect(screen.getByRole("link", { name: "Let's Connect" })).toHaveAttribute("href", "#contact");
+    expect(screen.getByRole("link", { name: "Connect" })).toHaveAttribute("href", "#contact");
   });
 
   it("opens and closes the mobile navigation", async () => {

@@ -1956,3 +1956,40 @@ html.dark body { isolation: isolate; }
 
 /* Keep viewport as the sticky scroll container, not body. */
 html.dark body { overflow-x: clip; }
+
+/* Mobile: keep the hero in normal flow and never hide content during fast scroll. */
+@media (max-width: 700px) {
+  .studio-hero { height: auto; }
+  .studio-hero-sticky { position: relative; top: 0; height: calc(100svh - 4rem); }
+  #about .reel-about-grid > :last-child,
+  #experience .section-inner > div:first-child,
+  #experience article { opacity: 1 !important; transform: none !important; }
+}
+
+/* Seamless section boundaries; keep borders inside cards intact. */
+#projects.projects-exhibition,
+#skills.projects-exhibition { border-block: 0; }
+/* Clip offscreen entrance transforms at the page root, without a scroll container. */
+html { overflow-x: clip; }
+
+/* Compact CTA: muted sage accent over the hero's charcoal palette. */
+.nav-connect-cta {
+  gap: .4rem;
+  color: #e7f5eb;
+  border: 1px solid #46594c;
+  background: radial-gradient(ellipse at 25% 0%, #303b33, #151a17 65%, #090b0a);
+  box-shadow: inset 0 1px 0 #ffffff18;
+  transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+.nav-connect-cta svg { transition: transform .2s; }
+.nav-connect-cta:hover, .nav-connect-cta:focus-visible {
+  border-color: #718b79;
+  background: radial-gradient(ellipse at 25% 0%, #414f44, #202923 65%, #101511);
+  box-shadow: 0 0 16px #8bc79e30, inset 0 1px 0 #ffffff25;
+  transform: translateY(-1px);
+}
+.nav-connect-cta:hover svg, .nav-connect-cta:focus-visible svg { transform: translate(2px,-2px); }
+.nav-connect-cta:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-connect-cta, .nav-connect-cta svg { transition: none; transform: none !important; }
+}

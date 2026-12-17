@@ -2,7 +2,6 @@
 
 import { useMobileEntrance } from "@/lib/hooks";
 
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FileText, MapPin } from "lucide-react";
 import { ExperienceHighlights } from "@/components/ExperienceHighlights";
@@ -18,21 +17,7 @@ import {
 export function Experience() {
   const mobileEntrance = useMobileEntrance();
   const reduced = useReducedMotion();
-  const [headingReady, setHeadingReady] = useState(false);
-  useEffect(() => {
-    if (!mobileEntrance) return;
-    const update = () => {
-      const button = document.querySelector('#about a[href*="linkedin"]');
-      const height = window.visualViewport?.height ?? window.innerHeight;
-      if (button) setHeadingReady(button.getBoundingClientRect().bottom <= height * 0.8);
-      else setHeadingReady(true);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
-  }, [mobileEntrance]);
-  const slide = (direction: number) => ({ initial: reduced ? false as const : { x: direction * 320, opacity: 0 }, whileInView: { x: 0, opacity: 1 }, viewport: { once: false, amount: mobileEntrance ? 0.05 : 0.15 }, transition: { duration: reduced ? 0 : mobileEntrance ? 0.35 : 0.65, ease: "easeOut" as const } });
+  const slide = (direction: number) => ({ initial: reduced || mobileEntrance ? false as const : { x: direction * 320, opacity: 0 }, whileInView: { x: 0, opacity: 1 }, viewport: { once: true, amount: 0.05 }, transition: { duration: reduced || mobileEntrance ? 0 : 0.65, ease: "easeOut" as const } });
   return (
     <section
       id="experience"
@@ -40,7 +25,7 @@ export function Experience() {
       className="section relative"
     >
       <div className="section-inner">
-        <motion.div {...slide(1)} {...(mobileEntrance ? { whileInView: undefined, animate: reduced || headingReady ? { x: 0, opacity: 1 } : { x: 320, opacity: 0 } } : {})}>
+        <motion.div {...slide(1)}>
         <Reveal>
           <h2 id="experience-title" className="reel-section-label">
             {"// EXPERIENCE"}

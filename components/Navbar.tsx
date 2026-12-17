@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
 
 export function Navbar() {
@@ -89,7 +89,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <a href={pathname === "/" ? "#contact" : "/#contact"} className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#080808] transition-transform hover:-translate-y-0.5 md:inline-flex lg:px-5 lg:text-sm">Let&apos;s Connect</a>
+        <a href={pathname === "/" ? "#contact" : "/#contact"} className="hidden min-h-9 items-center whitespace-nowrap rounded-full nav-connect-cta px-3 py-1 text-xs font-semibold md:inline-flex lg:px-3.5 lg:text-sm">Connect <ArrowUpRight size={14} aria-hidden="true" /></a>
 
         <button
           type="button"
