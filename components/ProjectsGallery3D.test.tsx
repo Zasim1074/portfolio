@@ -1,12 +1,9 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { afterAll, describe, expect, it, vi } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { featuredWork } from "@/lib/work";
 
-vi.mock("@/components/ProjectsCylindricalCanvas", () => ({
-  ProjectsCylindricalCanvas: () => <div data-testid="projects-cylindrical-canvas" />,
-}));
 
 import { ProjectsGallery3D } from "@/components/ProjectsGallery3D";
 

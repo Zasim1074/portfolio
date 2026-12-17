@@ -20,7 +20,7 @@ export const profile = {
   linkedin: "linkedin.com/in/jaseem-quraishi",
   linkedinUrl: "https://www.linkedin.com/in/jaseem-quraishi",
   portfolioUrl: "https://jaseem-codes.vercel.app/",
-  profileImageUrl: "/jaseem-video-portrait-retouched.png",
+  profileImageUrl: "/jaseem-portrait.png",
   resumeUrl: "https://github.com/Zasim1074/Zasim1074/raw/refs/heads/main/Jaseem_Quraishi_Full_Stack_Engineer.pdf",
 };
 
@@ -109,29 +109,6 @@ export const projects = [
     liveUrl: "https://sanwariyahotel.com/", repoUrl: "https://github.com/Zasim1074/hotel_sanwariya" },
 ];
 
-export const capabilities = [
-  {
-    title: "Frontend Engineering",
-    description:
-      "Building production interfaces with React, Next.js, TypeScript, reusable components, state management, and performance optimization.",
-  },
-  {
-    title: "Backend Development",
-    description:
-      "Developing REST APIs with Python, FastAPI, SQLAlchemy, Pydantic, authentication, and relational databases.",
-  },
-  {
-    title: "AI Integration",
-    description:
-      "Integrating LLM APIs into production workflows with scheduled processing, structured outputs, and database-backed reporting.",
-  },
-  {
-    title: "Engineering Quality",
-    description:
-      "Writing automated tests, managing database migrations, handling errors, and maintaining reliable application workflows.",
-  },
-];
-
 export const education = [
   {
     degree: "B.Sc. Information Technology",
@@ -144,7 +121,6 @@ export const education = [
 export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  // { label: "Capabilities", href: "#capabilities" },
   { label: "Projects", href: "#projects" },
   { label: "Expertise", href: "#skills" },
   { label: "Contact", href: "#contact" },

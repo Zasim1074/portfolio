@@ -9,9 +9,6 @@ vi.mock("@/components/HeroVisual", () => ({
 vi.mock("@/components/ExperienceHighlights", () => ({
   ExperienceHighlights: () => <div data-testid="experience-highlights" />,
 }));
-vi.mock("@/components/ProjectsCylindricalCanvas", () => ({
-  ProjectsCylindricalCanvas: () => <div data-testid="projects-cylindrical-canvas" />,
-}));
 vi.mock("@/components/ContactForm", () => ({
   ContactForm: () => <form aria-label="contact form" />,
 }));
