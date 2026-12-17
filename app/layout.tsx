@@ -45,11 +45,11 @@ export const metadata: Metadata = {
     siteName: "Jaseem Quraishi",
     type: "website",
     locale: "en_US",
-    images: [{ url: "/social-preview-v2.png", width: 1200, height: 630, alt: "Jaseem Quraishi portfolio landing page" }],
+    images: [{ url: new URL("/social-preview-v2.png", profile.portfolioUrl).toString(), width: 1200, height: 630, alt: "Jaseem Quraishi portfolio landing page" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/social-preview-v2.png"],
+    images: [new URL("/social-preview-v2.png", profile.portfolioUrl).toString()],
     title: "Jaseem Quraishi | Full Stack Software Engineer",
     description:
       "Building fast, reliable web apps with React, Next.js and Python. Production experience.",
