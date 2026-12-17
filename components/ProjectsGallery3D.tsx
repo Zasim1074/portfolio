@@ -1,5 +1,9 @@
 "use client";
 
+import { useMobileEntrance } from "@/lib/hooks";
+
+import { motion } from "framer-motion";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -16,6 +20,7 @@ const ProjectsCylindricalCanvas = dynamic(
 );
 
 export function ProjectsGallery3D() {
+  const mobileEntrance = useMobileEntrance();
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -24,6 +29,8 @@ export function ProjectsGallery3D() {
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
 
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [activeCard, setActiveCard] = useState(0);
+  const hoveredCard = useRef<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -52,6 +59,7 @@ export function ProjectsGallery3D() {
       const viewportCenter = viewportWidth / 2;
 
       let closestDist = Infinity;
+      let closestIndex = 0;
 
       cardRefs.current.forEach((card, index) => {
         if (!card) return;
@@ -62,6 +70,7 @@ export function ProjectsGallery3D() {
 
         if (distFromCenter < closestDist) {
           closestDist = distFromCenter;
+          closestIndex = index;
         }
 
         if (reducedMotion) {
@@ -75,6 +84,7 @@ export function ProjectsGallery3D() {
         const translateY = 16 - norm * norm * 30;
         card.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg)`;
       });
+      if (hoveredCard.current === null) setActiveCard(closestIndex);
     },
     [getTravelDistance, reducedMotion],
   );
@@ -100,8 +110,9 @@ export function ProjectsGallery3D() {
         scrollTrigger: {
           trigger: section,
           pin: true,
+          pinSpacing: true,
           scrub: 0.45,
-          start: "top top",
+          start: () => mobileEntrance ? "top " + (document.querySelector(".glass-header")?.getBoundingClientRect().height ?? 64) + "px" : "top top",
           end: () => `+=${Math.max(1, getTravelDistance())}`,
           invalidateOnRefresh: true,
           anticipatePin: 1,
@@ -149,8 +160,9 @@ export function ProjectsGallery3D() {
       window.removeEventListener("resize", handleResize);
       scrollTriggerRef.current = null;
       ctx.revert();
+
     };
-  }, [applyCylindricalTransforms, getTravelDistance, reducedMotion]);
+  }, [applyCylindricalTransforms, getTravelDistance, reducedMotion, mobileEntrance]);
 
   const stepToProject = (direction: -1 | 1) => {
     if (reducedMotion) {
@@ -192,10 +204,10 @@ export function ProjectsGallery3D() {
         )}
 
         {/* Stationary top-left exhibition header */}
-        <header className="projects-exhibition-header">
+        <motion.header className="projects-exhibition-header" initial={reducedMotion ? false : { x: -320, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: false, amount: mobileEntrance ? 0.05 : 0.15 }} transition={{ duration: reducedMotion ? 0 : mobileEntrance ? 0.35 : 0.65, ease: "easeOut" }}>
           <span className="reel-section-label">{"// SELECTED WORK"}</span>
           <h2 id="projects-title">Projects.</h2>
-          <div className="mt-5 flex flex-wrap items-center gap-5">
+          <div className="projects-action-row mt-5 flex flex-wrap items-center gap-5">
             <a
               href={profile.githubUrl}
               target="_blank"
@@ -210,8 +222,9 @@ export function ProjectsGallery3D() {
             >
               Explore more work <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
+          <span className="projects-exhibition-counter projects-hover-counter">{String(activeCard + 1).padStart(2, "0")} / {String(featuredWork.length).padStart(2, "0")}</span>
           </div>
-        </header>
+        </motion.header>
 
         {/* Horizontally scrolling 3D cylindrical track */}
         <div
@@ -232,6 +245,8 @@ export function ProjectsGallery3D() {
                     cardRefs.current[index] = el;
                   }}
                   className="projects-exhibition-card"
+                  onPointerEnter={() => { hoveredCard.current = index; setActiveCard(index); }}
+                  onPointerLeave={() => { hoveredCard.current = null; }}
                 >
                   <div className="projects-exhibition-card-inner">
                     <div className="projects-exhibition-card-media">
@@ -282,6 +297,9 @@ export function ProjectsGallery3D() {
                 </article>
               );
             })}
+            <div className="projects-view-all">
+              <Link href="/work" className="projects-exhibition-btn">See all projects <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            </div>
           </div>
         </div>
       </section>

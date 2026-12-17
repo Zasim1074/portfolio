@@ -1,9 +1,31 @@
+"use client";
+
+import { useMobileEntrance } from "@/lib/hooks";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { useRef, useEffect, useState } from "react";
 import { FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { profile } from "@/lib/data";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal, SpotlightCard, TextReveal } from "@/components/motion";
 
 export function Contact() {
+  const mobileEntrance = useMobileEntrance();
+  const reduced = useReducedMotion();
+  const formTrigger = useRef<HTMLDivElement>(null);
+  const [formReady, setFormReady] = useState(false);
+  useEffect(() => {
+    if (!mobileEntrance) return;
+    const update = () => {
+      const marker = formTrigger.current;
+      if (marker) setFormReady(marker.getBoundingClientRect().top <= (window.visualViewport?.height ?? window.innerHeight) * 0.8);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, [mobileEntrance]);
+  const slide = (direction: number) => ({ initial: reduced ? false as const : { x: direction * 320, opacity: 0 }, whileInView: { x: 0, opacity: 1 }, viewport: { once: false, amount: mobileEntrance ? 0.05 : 0.15 }, transition: { duration: reduced ? 0 : mobileEntrance ? 0.35 : 0.65, ease: "easeOut" as const } });
   return (
     <section
       id="contact"
@@ -12,7 +34,7 @@ export function Contact() {
     >
       <div className="section-inner">
         <div className="contact-grid">
-          <div className="contact-copy">
+          <motion.div className="contact-copy" {...slide(-1)}>
             <Reveal>
               <h2 id="contact-title" className="reel-section-label">
                 {"// CONTACT"}
@@ -82,15 +104,16 @@ export function Contact() {
                 </div>
               </SpotlightCard>
             </Reveal>
-          </div>
+            <div ref={formTrigger} aria-hidden="true" className="h-px" />
+          </motion.div>
 
-          <Reveal delay={0.16} className="min-w-0">
+          <motion.div className="min-w-0" {...(mobileEntrance ? { initial: reduced ? false : { x: 80, opacity: 0 }, animate: reduced || formReady ? { x: 0, opacity: 1 } : { x: 80, opacity: 0 }, transition: { duration: reduced ? 0 : 0.35, ease: "easeOut" as const } } : slide(1))}>
             <SpotlightCard className="rounded-3xl">
-              <div className="contact-form-shell border-beam">
+              <div id="contact-form" className="contact-form-shell border-beam scroll-mt-24">
                 <ContactForm />
               </div>
             </SpotlightCard>
-          </Reveal>
+          </motion.div>
         </div>
       </div>
     </section>

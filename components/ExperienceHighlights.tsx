@@ -2,27 +2,30 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { engineeringHighlights } from "@/lib/data";
 
 export function ExperienceHighlights() {
-  const stageRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const counterRef = useRef<HTMLSpanElement>(null);
-  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
-  const progressRef = useRef(0);
+  const hoveredIndex = useRef<number | null>(null);
+  const showCounter = (index: number) => {
+    hoveredIndex.current = index;
+    if (counterRef.current) counterRef.current.textContent = `${String(index + 1).padStart(2, "0")} / ${String(engineeringHighlights.length + 1).padStart(2, "0")}`;
+  };
 
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [compact, setCompact] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mq.matches);
+    const small = window.matchMedia("(max-width: 767px), (max-height: 540px)");
+    const update = () => { setReducedMotion(mq.matches); setCompact(small.matches); };
     update();
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    small.addEventListener("change", update);
+    return () => { mq.removeEventListener("change", update); small.removeEventListener("change", update); };
   }, []);
 
   const getTravelDistance = useCallback(() => {
@@ -53,119 +56,94 @@ export function ExperienceHighlights() {
         const cardCenter = cardLeft + cardWidth / 2 + trackX;
         const distFromCenter = Math.abs(cardCenter - viewportCenter);
 
-        if (index < engineeringHighlights.length && distFromCenter < closestDist) {
+        if (distFromCenter < closestDist) {
           closestDist = distFromCenter;
           closestHighlightIndex = index;
         }
 
-        if (reducedMotion) {
-          card.style.transform = "";
-          return;
-        }
 
-        const norm = Math.max(-1.4, Math.min(1.4, (cardCenter - viewportCenter) / (viewportWidth * 0.55)));
-        const rotateY = -norm * 9;
-        const translateZ = -(norm * norm) * 40;
-        const translateY = 12 - norm * norm * 22;
-        card.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg)`;
       });
 
-      if (counterRef.current) {
-        counterRef.current.textContent = `${String(closestHighlightIndex + 1).padStart(2, "0")} / ${String(engineeringHighlights.length).padStart(2, "0")}`;
+      if (counterRef.current && hoveredIndex.current === null) {
+        counterRef.current.textContent = `${String(closestHighlightIndex + 1).padStart(2, "0")} / ${String(engineeringHighlights.length + 1).padStart(2, "0")}`;
       }
     },
-    [getTravelDistance, reducedMotion],
+    [getTravelDistance],
   );
 
   useEffect(() => {
-    const stage = stageRef.current;
     const viewport = viewportRef.current;
     const track = trackRef.current;
-    if (!stage || !viewport || !track) return;
-
-    if (reducedMotion) {
-      gsap.set(track, { clearProps: "transform" });
-      applyCylindricalTransforms(0);
-      return;
-    }
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const tween = gsap.to(track, {
-        x: () => -getTravelDistance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: stage,
-          pin: true,
-          scrub: 0.45,
-          start: "center center",
-          end: () => `+=${Math.max(1, getTravelDistance())}`,
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            progressRef.current = self.progress;
-            applyCylindricalTransforms(self.progress);
-          },
-          onRefresh: (self) => {
-            progressRef.current = self.progress;
-            applyCylindricalTransforms(self.progress);
-          },
-        },
-      });
-
-      scrollTriggerRef.current = tween.scrollTrigger ?? null;
-      applyCylindricalTransforms(0);
-    }, stageRef);
-
-    let rafId = 0;
-    let lastTrackWidth = track.scrollWidth;
-    let lastViewportWidth = viewport.clientWidth;
-
-    const handleResize = () => {
-      const nextTrackWidth = track.scrollWidth;
-      const nextViewportWidth = viewport.clientWidth;
-      if (nextTrackWidth === lastTrackWidth && nextViewportWidth === lastViewportWidth) {
-        return;
-      }
-      lastTrackWidth = nextTrackWidth;
-      lastViewportWidth = nextViewportWidth;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
+    if (!viewport || !track) return;
+    const update = () => applyCylindricalTransforms(viewport.scrollLeft / Math.max(1, getTravelDistance()));
+    const wheel = (event: WheelEvent) => {
+      if (window.matchMedia("(max-width: 700px) and (prefers-reduced-motion: no-preference)").matches) return;
+      if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientWidth : 1);
+      const next = Math.max(0, Math.min(getTravelDistance(), viewport.scrollLeft + delta));
+      if (Math.abs(next - viewport.scrollLeft) < 1) return;
+      event.preventDefault();
+      viewport.scrollLeft = next;
     };
-
-    const observer = new ResizeObserver(handleResize);
-    observer.observe(track);
-    observer.observe(viewport);
-    window.addEventListener("resize", handleResize);
-
+    viewport.addEventListener("wheel", wheel, { passive: false });
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    observer?.observe(viewport);
+    observer?.observe(track);
+    update();
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      observer.disconnect();
-      window.removeEventListener("resize", handleResize);
-      scrollTriggerRef.current = null;
-      ctx.revert();
+      observer?.disconnect();
+      viewport.removeEventListener("wheel", wheel);
+
     };
-  }, [applyCylindricalTransforms, getTravelDistance, reducedMotion]);
+  }, [applyCylindricalTransforms, getTravelDistance]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const section = viewport?.closest<HTMLElement>(".experience-highlights");
+    const sticky = section?.querySelector<HTMLElement>(".experience-mobile-sticky");
+    if (!viewport || !section || !sticky) return;
+    const job = section.parentElement?.querySelector<HTMLElement>("article");
+    const mq = window.matchMedia("(max-width: 700px) and (prefers-reduced-motion: no-preference)");
+    const update = () => {
+      if (!mq.matches) { section.style.removeProperty("--experience-travel"); sticky.style.removeProperty("transform"); job?.style.removeProperty("translate"); return; }
+      const travel = getTravelDistance();
+      section.style.setProperty("--experience-travel", travel + "px");
+      section.style.setProperty("--experience-sticky-height", sticky.offsetHeight + "px");
+      const top = (window.visualViewport?.height ?? window.innerHeight) - sticky.offsetHeight - 16;
+      const progress = Math.max(0, Math.min(travel, top - section.getBoundingClientRect().top));
+      sticky.style.transform = "translateY(" + progress + "px)";
+      if (job) job.style.translate = "0 " + progress + "px";
+      viewport.scrollLeft = progress;
+      applyCylindricalTransforms(progress / Math.max(1, travel));
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(viewport);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    mq.addEventListener("change", update);
+    update();
+    return () => { observer.disconnect(); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); mq.removeEventListener("change", update); section.style.removeProperty("--experience-travel"); job?.style.removeProperty("translate"); sticky.style.removeProperty("transform"); };
+  }, [getTravelDistance, applyCylindricalTransforms]);
 
   return (
     <section className="experience-highlights" aria-labelledby="highlights-title">
-      <div className="experience-row-outer">
-        <div ref={stageRef} className="experience-row-stage">
+          <div className="experience-mobile-sticky">
           <div className="experience-row-header">
             <h3 id="highlights-title" className="mono-label text-muted-dark">
               FloorWalk impact highlights
             </h3>
             <span ref={counterRef} className="experience-row-counter">
-              01 / {String(engineeringHighlights.length).padStart(2, "0")}
+              01 / {String(engineeringHighlights.length + 1).padStart(2, "0")}
             </span>
           </div>
 
           <div
             ref={viewportRef}
-            className={`experience-row-viewport ${reducedMotion ? "experience-row-viewport-reduced" : ""}`}
+            className={`experience-row-viewport ${(reducedMotion || compact) ? "experience-row-viewport-reduced" : ""}`}
+            onScroll={(event) => {
+              const el = event.currentTarget;
+              applyCylindricalTransforms(el.scrollLeft / Math.max(1, getTravelDistance()));
+            }}
             tabIndex={0}
             role="region"
             aria-label="FloorWalk impact highlights horizontal gallery"
@@ -178,13 +156,21 @@ export function ExperienceHighlights() {
                   ref={(el) => {
                     cardRefs.current[idx] = el;
                   }}
+                  onPointerEnter={() => showCounter(idx)}
+                  onPointerLeave={() => { hoveredIndex.current = null; }}
                   className="experience-row-card"
                 >
                   <div className="experience-row-card-inner">
-                    <span className="experience-highlight-number">
-                      {String(idx + 1).padStart(2, "0")} / {String(engineeringHighlights.length).padStart(2, "0")}
+                    <span className="experience-highlight-number experience-card-index">
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <strong>{item.value}</strong>
+                    {item.value === "2 · 4 · 2 · 1" ? (
+                      <div className="experience-delivery-grid">
+                        {[[2, "Static websites"], [4, "Dynamic portals"], [2, "Mobile applications"], [1, "CRM"]].map(([count, label]) => (
+                          <div key={label}><strong>{count}</strong><span>{label}</span></div>
+                        ))}
+                      </div>
+                    ) : <strong>{item.value}</strong>}
                     <p>{item.label}</p>
                     <div className="experience-row-card-detail">
                       <div>
@@ -200,6 +186,8 @@ export function ExperienceHighlights() {
                 ref={(el) => {
                   cardRefs.current[engineeringHighlights.length] = el;
                 }}
+                onPointerEnter={() => showCounter(engineeringHighlights.length)}
+                onPointerLeave={() => { hoveredIndex.current = null; }}
                 className="experience-row-card experience-row-card-image"
               >
                 <div className="experience-row-card-inner">
@@ -212,19 +200,11 @@ export function ExperienceHighlights() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="experience-row-card-caption">
-                    <span className="experience-highlight-number">FLOORWALK</span>
-                    <p>Product Engineering</p>
-                    <span className="experience-row-caption-detail">
-                      Building web, mobile, and AI-assisted CRM workflows.
-                    </span>
-                  </div>
                 </div>
               </article>
             </div>
           </div>
-        </div>
-      </div>
+          </div>
     </section>
   );
 }
