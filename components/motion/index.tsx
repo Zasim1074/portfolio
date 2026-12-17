@@ -72,7 +72,7 @@ export function ScrollProgress() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-  return <motion.div aria-hidden="true" className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#555555] to-white" style={{ scaleX: reduce ? 1 : scaleX }} />;
+  return <motion.div aria-hidden="true" className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[#4ade80]" style={{ scaleX: reduce ? 1 : scaleX }} />;
 }
 
 function HoverSpotlight({ children, className = "" }: { children: ReactNode; className?: string }) {

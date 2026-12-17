@@ -73,20 +73,11 @@ export function ProjectsGallery3D() {
           closestIndex = index;
         }
 
-        if (reducedMotion) {
-          card.style.transform = "";
-          return;
-        }
 
-        const norm = Math.max(-1.4, Math.min(1.4, (cardCenter - viewportCenter) / (viewportWidth * 0.52)));
-        const rotateY = -norm * 10;
-        const translateZ = -(norm * norm) * 48;
-        const translateY = 16 - norm * norm * 30;
-        card.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg)`;
       });
       if (hoveredCard.current === null) setActiveCard(closestIndex);
     },
-    [getTravelDistance, reducedMotion],
+    [getTravelDistance],
   );
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -98,12 +98,23 @@ function CylindricalArcSurface({ progressRef, projectCount }: CylindricalScenePr
 }
 
 export function ProjectsCylindricalCanvas({ progressRef, projectCount }: CylindricalSceneProps) {
+  const container = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const element = container.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div
+      ref={container}
       className="pointer-events-none absolute inset-0 z-0 opacity-90"
       aria-hidden="true"
     >
       <Canvas
+        frameloop={visible ? "always" : "never"}
         dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         camera={{ position: [0, 0, 9.5], fov: 38, near: 0.1, far: 50 }}

@@ -51,8 +51,8 @@ export function HeroVisual() {
         frame = requestAnimationFrame(render);
       };
       const visibility = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) render();
-        else cancelAnimationFrame(frame);
+        if (entry.isIntersecting) { if (!frame) render(); }
+        else { cancelAnimationFrame(frame); frame = 0; }
       });
       visibility.observe(canvas);
       cleanup = () => { cancelAnimationFrame(frame); visibility.disconnect(); observer.disconnect(); geometry.dispose(); material.dispose(); ringGeometry.dispose(); ringMaterial.dispose(); renderer.dispose(); };
