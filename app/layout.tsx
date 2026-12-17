@@ -12,9 +12,9 @@ const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mon
 const profileImageUrl = new URL(profile.profileImageUrl, profile.portfolioUrl).toString();
 
 export const metadata: Metadata = {
-  title: "Jaseem Quraishi | Full Stack Software Engineer | React, Next.js, Python",
+  title: "Jaseem Quraishi | Full Stack Software Engineer",
   description:
-    "Jaseem Quraishi is a Full Stack Software Engineer experienced in React, Next.js, TypeScript, Python, FastAPI and PostgreSQL, building production web applications and AI-powered product features.",
+    "Building fast, reliable web apps with React, Next.js and Python. Production experience.",
   keywords: [
     "Jaseem Quraishi",
     "Full Stack Developer",
@@ -38,19 +38,21 @@ export const metadata: Metadata = {
     canonical: profile.portfolioUrl,
   },
   openGraph: {
-    title: "Jaseem Quraishi | Full Stack Software Engineer | React, Next.js, Python",
+    title: "Jaseem Quraishi | Full Stack Software Engineer",
     description:
-      "Jaseem Quraishi is a Full Stack Software Engineer experienced in React, Next.js, TypeScript, Python, FastAPI and PostgreSQL, building production web applications and AI-powered product features.",
+      "Building fast, reliable web apps with React, Next.js and Python. Production experience.",
     url: profile.portfolioUrl,
     siteName: "Jaseem Quraishi",
     type: "website",
     locale: "en_US",
+    images: [{ url: "/social-preview-v2.png", width: 1200, height: 630, alt: "Jaseem Quraishi portfolio landing page" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jaseem Quraishi | Full Stack Software Engineer | React, Next.js, Python",
+    images: ["/social-preview-v2.png"],
+    title: "Jaseem Quraishi | Full Stack Software Engineer",
     description:
-      "Jaseem Quraishi is a Full Stack Software Engineer experienced in React, Next.js, TypeScript, Python, FastAPI and PostgreSQL, building production web applications and AI-powered product features.",
+      "Building fast, reliable web apps with React, Next.js and Python. Production experience.",
   },
   icons: {
     icon: "/favicon.ico",
