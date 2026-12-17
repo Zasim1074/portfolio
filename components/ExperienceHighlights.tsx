@@ -65,7 +65,8 @@ export function ExperienceHighlights() {
       });
 
       if (counterRef.current && hoveredIndex.current === null) {
-        counterRef.current.textContent = `${String(closestHighlightIndex + 1).padStart(2, "0")} / ${String(engineeringHighlights.length + 1).padStart(2, "0")}`;
+        const label = `${String(closestHighlightIndex + 1).padStart(2, "0")} / ${String(engineeringHighlights.length + 1).padStart(2, "0")}`;
+        if (counterRef.current.textContent !== label) counterRef.current.textContent = label;
       }
     },
     [getTravelDistance],
@@ -77,7 +78,7 @@ export function ExperienceHighlights() {
     if (!viewport || !track) return;
     const update = () => applyCylindricalTransforms(viewport.scrollLeft / Math.max(1, getTravelDistance()));
     const wheel = (event: WheelEvent) => {
-      if (window.matchMedia("(max-width: 700px) and (prefers-reduced-motion: no-preference)").matches) return;
+      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
       if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientWidth : 1);
       const next = Math.max(0, Math.min(getTravelDistance(), viewport.scrollLeft + delta));
@@ -103,14 +104,19 @@ export function ExperienceHighlights() {
     const sticky = section?.querySelector<HTMLElement>(".experience-mobile-sticky");
     if (!viewport || !section || !sticky) return;
     const job = section.parentElement?.querySelector<HTMLElement>("article");
-    const mq = window.matchMedia("(max-width: 700px) and (prefers-reduced-motion: no-preference)");
+    const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let frame = 0;
+    let previous = -1;
     const update = () => {
-      if (!mq.matches) { section.style.removeProperty("--experience-travel"); sticky.style.removeProperty("transform"); job?.style.removeProperty("translate"); return; }
+      frame = 0;
+      if (!mq.matches) { previous = -1; section.style.removeProperty("--experience-travel"); sticky.style.removeProperty("transform"); job?.style.removeProperty("translate"); return; }
       const travel = getTravelDistance();
-      section.style.setProperty("--experience-travel", travel + "px");
-      section.style.setProperty("--experience-sticky-height", sticky.offsetHeight + "px");
-      const top = (window.visualViewport?.height ?? window.innerHeight) - sticky.offsetHeight - 16;
+      if (section.style.getPropertyValue("--experience-travel") !== travel + "px") section.style.setProperty("--experience-travel", travel + "px");
+      const height = sticky.offsetHeight;
+      const top = (window.visualViewport?.height ?? window.innerHeight) - height - 16;
       const progress = Math.max(0, Math.min(travel, top - section.getBoundingClientRect().top));
+      if (progress === previous) return;
+      previous = progress;
       sticky.style.transform = "translateY(" + progress + "px)";
       if (job) job.style.translate = "0 " + progress + "px";
       viewport.scrollLeft = progress;
@@ -118,11 +124,12 @@ export function ExperienceHighlights() {
     };
     const observer = new ResizeObserver(update);
     observer.observe(viewport);
-    window.addEventListener("scroll", update, { passive: true });
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", update);
     mq.addEventListener("change", update);
     update();
-    return () => { observer.disconnect(); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); mq.removeEventListener("change", update); section.style.removeProperty("--experience-travel"); job?.style.removeProperty("translate"); sticky.style.removeProperty("transform"); };
+    return () => { observer.disconnect(); window.removeEventListener("scroll", schedule); if (frame) cancelAnimationFrame(frame); window.removeEventListener("resize", update); mq.removeEventListener("change", update); section.style.removeProperty("--experience-travel"); job?.style.removeProperty("translate"); sticky.style.removeProperty("transform"); };
   }, [getTravelDistance, applyCylindricalTransforms]);
 
   return (
