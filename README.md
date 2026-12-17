@@ -1,31 +1,68 @@
-# Jaseem Quraishi — Portfolio
+# Jaseem Quraishi — Software Engineer Portfolio
 
-Live site: [jaseem-codes.vercel.app](https://jaseem-codes.vercel.app/)
+A responsive, interactive portfolio showcasing my professional experience, selected full-stack projects and technical skills. Built with Next.js, TypeScript and a custom dark visual design.
 
-A personal portfolio built with Next.js 14 App Router, TypeScript, Tailwind CSS, and Framer Motion.
+**Live website:** [jaseem-codes.vercel.app](https://jaseem-codes.vercel.app)
 
-## Run locally
+## Preview
+
+![Portfolio landing page](./public/preview.png)
+
+## Features
+
+- Interactive Three.js globe and animated portrait transitions.
+- Scroll-driven experience, project and technical skills sections.
+- Responsive layouts with reduced-motion support.
+- Dedicated About and Work pages, resume access and contact form.
+- SEO metadata, sitemap, robots.txt and social sharing previews.
+
+## Tech Stack
+
+| Area | Technologies |
+| --- | --- |
+| Framework | Next.js 14 (App Router), React 18 |
+| Language | TypeScript |
+| Styling | Tailwind CSS, CSS |
+| Animation | Framer Motion, GSAP ScrollTrigger |
+| 3D graphics | Three.js |
+| Icons | Lucide React |
+| Testing | Vitest, React Testing Library |
+| Deployment | Vercel |
+
+## Getting Started
+
+Install dependencies and start the development server:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Production build and start:
+Open [http://localhost:3000](http://localhost:3000).
+
+## Quality Checks
+
+```bash
+npm run typecheck
+npm test
+npm run lint
+```
+
+## Production Build
 
 ```bash
 npm run build
 npm start
 ```
 
-Type check:
+## Project Structure
 
-```bash
-npm run typecheck
-```
+- `app/` — Pages, API routes, layout and SEO metadata.
+- `components/` — UI sections, animations and interactive components.
+- `lib/` — Portfolio content and shared utilities.
+- `public/` — Images, resume assets and portfolio preview.
 
-## Screenshots
+## Connect
 
-Dark theme: ![Portfolio dark theme](./docs/preview1.png)
-
-Light theme: ![Portfolio light theme](./docs/preview2.png)
+- [LinkedIn](https://www.linkedin.com/in/jaseem-quraishi/)
+- [GitHub](https://github.com/Zasim1074)

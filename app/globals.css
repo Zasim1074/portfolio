@@ -223,7 +223,7 @@ html:not(.dark) .card {
   inset: 0;
   z-index: -10;
   border-bottom: 1px solid var(--border);
-  background: rgb(8 8 8 / 0.82);
+  background: rgb(24 24 24 / 0.82);
   @apply backdrop-blur-xl;
 }
 @media (min-width: 1280px) {
@@ -1491,7 +1491,7 @@ html.light .velocity-ribbon-item {
   display: flex;
   flex-direction: column;
   padding: 0.9rem 0.9rem 0.85rem;
-  background: #141414;
+  background: #202020;
   border-radius: 1rem;
   border: 1px solid #292929;
   overflow: hidden;
@@ -1502,7 +1502,7 @@ html.light .velocity-ribbon-item {
 .projects-exhibition-card:hover .projects-exhibition-card-inner {
   transform: translate3d(0, 0, 28px) scale(1.045);
   border-color: #555555;
-  background: #181818;
+  background: #262626;
   box-shadow: 0 22px 48px rgb(0 0 0 / 0.6);
 }
 .projects-exhibition-card-media {

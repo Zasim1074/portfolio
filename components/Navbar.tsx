@@ -106,7 +106,7 @@ export function Navbar() {
       {open ? (
         <div
           id="mobile-navigation"
-          className="border-t border-[#292929] bg-[#0D0D0D]/95 px-4 py-4 md:hidden"
+          className="border-t border-[#292929] bg-[#181818]/95 px-4 py-4 md:hidden"
         >
           <nav aria-label="Mobile navigation" className="section-inner grid gap-1 sm:grid-cols-2">
             {navLinks.map((link) => (
