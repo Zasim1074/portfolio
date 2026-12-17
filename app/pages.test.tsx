@@ -54,7 +54,7 @@ describe("portfolio routes", () => {
 
   it("renders all projects on the work page", () => {
     render(<WorkPage />);
-    expect(screen.getByRole("heading", { name: /Work that speaks for itself/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /From real problems to working software/i })).toBeInTheDocument();
     ["TrackHire", "Build IT", "Blue Ribbon Bakery", "Hotel Sanwariya", "StockBridge", "LLM Reliability Lab", "ServicePulse"].forEach((title) =>
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument(),
     );
